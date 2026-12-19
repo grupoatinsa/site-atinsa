@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página não encontrada | Atinsá</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1A1A1A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+<a class="pular" href="#principal">Ir para o conteúdo</a>
+
+<header class="topo">
+  <div class="topo__interno">
+    <a class="marca" href="index.html">
+      <span class="marca__ponto" aria-hidden="true"></span>
+      Atinsá<span class="r" aria-label="marca registrada">®</span>
+    </a>
+    <nav class="nav" data-menu aria-label="Navegação principal">
+      <a href="index.html">Institucional</a>
+      <a href="projetos.html">Projetos</a>
+      <a href="loja.html">Loja</a>
+      <a href="entretenimento.html">Bandas</a>
+      <a href="index.html#contato">Fale conosco</a>
+    </nav>
+    <button class="hamburguer" data-abrir-menu aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="principal">
+  <section class="secao" style="min-height:58vh;display:flex;align-items:center">
+    <div class="wrap">
+      <span class="olho">Erro 404</span>
+      <h1 style="max-width:20ch;margin-bottom:1rem">Esta página não existe.</h1>
+      <p style="max-width:52ch;color:#454545;font-size:1.05rem;margin-bottom:2rem">
+        O endereço pode ter mudado ou estar escrito de outro jeito. Por aqui você
+        volta para o caminho:
+      </p>
+      <div class="acoes" style="margin-top:0">
+        <a class="btn btn--primario" href="index.html">Ir para a página inicial</a>
+        <a class="btn btn--vazio" href="loja.html">Ver a loja</a>
+        <a class="btn btn--vazio" href="entretenimento.html">Ver as bandas</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div class="rodape__base" style="border-top:0;padding-top:0">
+      <span>© <span data-ano>2026</span> Atinsá · Todos os direitos reservados.</span>
+      <span><a href="politicas.html">Políticas</a> · <a href="politicas.html#privacidade">Privacidade</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="gaveta" data-gaveta data-aberto="0">
+  <div class="gaveta__veu" data-fechar-menu></div>
+  <aside class="gaveta__painel" role="dialog" aria-label="Menu" aria-modal="true">
+    <div class="gaveta__topo">
+      <span style="font-weight:700;font-size:1.1rem">Menu</span>
+      <button class="gaveta__fechar" data-fechar-menu aria-label="Fechar menu">×</button>
+    </div>
+    <nav class="gaveta__nav" data-menu>
+      <a href="index.html">Institucional</a>
+      <a href="projetos.html">Projetos e eventos</a>
+      <a href="loja.html">Loja Atinsá</a>
+      <a href="entretenimento.html">Bandas</a>
+      <a href="index.html#contato">Fale conosco</a>
+    </nav>
+  </aside>
+</div>
+
+<script src="js/site.js"></script>
+</body>
+</html>

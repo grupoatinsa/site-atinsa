@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loja Atinsá — Coleção em tecido ankara | Atinsá</title>
+<meta name="description" content="Coleção autoral em tecido ankara, cortada na sede em Curitiba e costurada no ateliê de uma costureira com nome. Peças com autoria e tamanhos reais em estoque.">
+<meta name="theme-color" content="#1A1A1A">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Loja Atinsá — Feito à mão, feito para durar">
+<meta property="og:locale" content="pt_BR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+<a class="pular" href="#principal">Ir para o conteúdo</a>
+
+<header class="topo">
+  <div class="topo__interno">
+    <a class="marca" href="index.html">
+      <span class="marca__ponto" aria-hidden="true"></span>
+      Atinsá<span class="r" aria-label="marca registrada">®</span>
+    </a>
+    <nav class="nav" data-menu aria-label="Navegação principal">
+      <a href="index.html">Institucional</a>
+      <a href="projetos.html">Projetos</a>
+      <a href="loja.html">Loja</a>
+      <a href="entretenimento.html">Bandas</a>
+      <a href="index.html#contato">Fale conosco</a>
+    </nav>
+    <button class="hamburguer" data-abrir-menu aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="principal">
+
+<!-- ===================== ABERTURA DA LOJA ===================== -->
+<section class="secao" style="padding-bottom:1.5rem">
+  <div class="wrap">
+    <span class="olho">Loja Atinsá</span>
+    <h1 style="max-width:20ch;margin-bottom:1rem">Feito à mão,<br>feito para durar.</h1>
+    <p style="max-width:62ch;font-size:1.05rem;color:#454545">
+      Coleção autoral em tecido ankara, cortada na sede em Curitiba e costurada no
+      ateliê de uma costureira com nome. Cada peça diz quem a fez — e qual projeto
+      cultural a compra ajuda a sustentar.
+    </p>
+    <div class="acoes">
+      <a class="btn btn--primario" href="#catalogo">Ver a coleção</a>
+      <a class="btn btn--vazio" href="politicas.html#trocas">Trocas e devoluções</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BARRA DE GARANTIAS (§06 aba 3) ===================== -->
+<section style="padding-bottom:clamp(2rem,5vw,3rem)">
+  <div class="wrap">
+    <div class="garantias">
+      <div class="garantia">
+        <div class="garantia__icone" aria-hidden="true">1</div>
+        <div class="garantia__titulo">Confecção artesanal</div>
+        <div class="garantia__texto">Cortada e costurada no ateliê, peça por peça</div>
+      </div>
+      <div class="garantia">
+        <div class="garantia__icone" aria-hidden="true">2</div>
+        <div class="garantia__titulo">Apoio direto à cultura</div>
+        <div class="garantia__texto">Cada compra sustenta os projetos da Atinsá</div>
+      </div>
+      <div class="garantia">
+        <div class="garantia__icone" aria-hidden="true">3</div>
+        <div class="garantia__titulo">Envio para todo o Brasil</div>
+        <div class="garantia__texto">Frete calculado por CEP</div>
+      </div>
+      <div class="garantia">
+        <div class="garantia__icone" aria-hidden="true">4</div>
+        <div class="garantia__titulo">Pagamento seguro</div>
+        <div class="garantia__texto">PIX e cartão de crédito</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CATÁLOGO ===================== -->
+<section class="secao secao--alt" id="catalogo">
+  <div class="wrap">
+    <div class="cabeca-secao">
+      <span class="olho">Catálogo</span>
+      <h2>Peças disponíveis.</h2>
+      <p>
+        A loja mostra <strong>apenas os tamanhos que existem em estoque</strong>.
+        Para um tamanho que não aparece, fale com a gente — fazemos sob encomenda
+        com prazo combinado.
+      </p>
+    </div>
+
+    <!-- filtros por categoria -->
+    <div class="filtros" data-filtros="#grade-produtos" data-contador="#contador-produtos">
+      <button class="filtro" data-filtro="todos" aria-pressed="true">Todas as peças</button>
+      <button class="filtro" data-filtro="vestido" aria-pressed="false">Vestidos</button>
+      <button class="filtro" data-filtro="camisa" aria-pressed="false">Camisas e batas</button>
+      <button class="filtro" data-filtro="saia" aria-pressed="false">Saias</button>
+      <button class="filtro" data-filtro="calca" aria-pressed="false">Calças e bermudas</button>
+      <button class="filtro" data-filtro="conjunto" aria-pressed="false">Conjuntos</button>
+      <button class="filtro" data-filtro="acessorio" aria-pressed="false">Acessórios</button>
+      <span class="legenda" id="contador-produtos" style="margin-left:auto"></span>
+    </div>
+
+    <div class="grade grade--4" id="grade-produtos">
+
+      <article class="produto" data-cat="saia">
+        <div class="produto__foto produto__foto--vazia"></div>
+        <div class="produto__corpo">
+          <span class="produto__nome">Saia envelope</span>
+          <span class="produto__tam">Tamanho único</span>
+          <span class="produto__preco">R$ 120,00</span>
+          <div class="produto__acoes">
+            <a class="btn btn--primario btn--pequeno" href="#" data-comprar>Comprar</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="produto" data-cat="camisa">
+        <div class="produto__foto produto__foto--vazia"></div>
+        <div class="produto__corpo">
+          <span class="produto__nome">Camisa</span>
+          <span class="produto__tam">Tamanho G</span>
+          <span class="produto__preco">R$ 179,00</span>
+          <div class="produto__acoes">
+            <a class="btn btn--primario btn--pequeno" href="#" data-comprar>Comprar</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="produto" data-cat="vestido">
+        <div class="produto__foto produto__foto--vazia"></div>
+        <div class="produto__corpo">
+          <span class="produto__nome">Vestido longo ankara</span>
+          <span class="produto__tam">Tamanho G</span>
+          <span class="produto__preco">R$ 229,00</span>
+          <div class="produto__acoes">
+            <a class="btn btn--primario btn--pequeno" href="#" data-comprar>Comprar</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="produto" data-cat="vestido">
+        <div class="produto__foto produto__foto--vazia"></div>
+        <div class="produto__corpo">
+          <span class="produto__nome">Vestido midi ankara</span>
+          <span class="produto__tam">Tamanho único</span>
+          <span class="produto__preco">R$ 220,00</span>
+          <div class="produto__acoes">
+            <a class="btn btn--primario btn--pequeno" href="#" data-comprar>Comprar</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="produto" data-cat="camisa">
+        <div class="produto__foto produto__foto--vazia"></div>
+        <div class="produto__corpo">
+          <span class="produto__nome">Bata Nagô</span>
+          <span class="produto__tam">Tamanhos G e GG</span>
+          <span class="produto__preco">R$ 80,00</span>
+          <div class="produto__acoes">
+            <a class="btn btn--primario btn--pequeno" href="#" data-comprar>Comprar</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="produto" data-cat="calca">
+        <div class="produto__foto produto__foto--vazia"></div>
+        <div class="produto__corpo">
+          <span class="produto__nome">Bermuda alfaiataria</span>
+          <span class="produto__tam">Tamanhos G e M</span>
+          <span class="produto__preco">R$ 80,00</span>
+          <div class="produto__acoes">
+            <a class="btn btn--primario btn--pequeno" href="#" data-comprar>Comprar</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="produto" data-cat="calca">
+        <div class="produto__foto produto__foto--vazia"></div>
+        <div class="produto__corpo">
+          <span class="produto__nome">Calça com cós e cordão</span>
+          <span class="produto__tam">Tamanhos G e M</span>
+          <span class="produto__preco">R$ 100,00</span>
+          <div class="produto__acoes">
+            <a class="btn btn--primario btn--pequeno" href="#" data-comprar>Comprar</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="produto" data-cat="calca">
+        <div class="produto__foto produto__foto--vazia"></div>
+        <div class="produto__corpo">
+          <span class="produto__nome">Calça masculina</span>
+          <span class="produto__tam">Tamanho M</span>
+          <span class="produto__preco">R$ 80,00</span>
+          <div class="produto__acoes">
+            <a class="btn btn--primario btn--pequeno" href="#" data-comprar>Comprar</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="produto" data-cat="conjunto">
+        <div class="produto__foto produto__foto--vazia"></div>
+        <div class="produto__corpo">
+          <span class="produto__nome">Conjunto calça + bata</span>
+          <span class="produto__tam">Tamanhos G e GG</span>
+          <span class="produto__preco">R$ 210,00</span>
+          <div class="produto__acoes">
+            <a class="btn btn--primario btn--pequeno" href="#" data-comprar>Comprar</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="produto" data-cat="conjunto">
+        <div class="produto__foto produto__foto--vazia"></div>
+        <div class="produto__corpo">
+          <span class="produto__nome">Conjunto shorts + regata</span>
+          <span class="produto__tam">Tamanho G</span>
+          <span class="produto__preco">R$ 120,00</span>
+          <div class="produto__acoes">
+            <a class="btn btn--primario btn--pequeno" href="#" data-comprar>Comprar</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="produto" data-cat="conjunto">
+        <div class="produto__foto produto__foto--vazia"></div>
+        <div class="produto__corpo">
+          <span class="produto__nome">Conjunto calça + regata</span>
+          <span class="produto__tam">Tamanho P</span>
+          <span class="produto__preco">R$ 150,00</span>
+          <div class="produto__acoes">
+            <a class="btn btn--primario btn--pequeno" href="#" data-comprar>Comprar</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="produto" data-cat="acessorio">
+        <div class="produto__foto produto__foto--vazia"></div>
+        <div class="produto__corpo">
+          <span class="produto__nome">Bolsa de crochê</span>
+          <span class="produto__tam">Tamanho único</span>
+          <span class="produto__preco">R$ 89,00</span>
+          <div class="produto__acoes">
+            <a class="btn btn--primario btn--pequeno" href="#" data-comprar>Comprar</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BLOCO DE AUTORIA ===================== -->
+<section class="secao">
+  <div class="wrap">
+    <div class="grade grade--2" style="align-items:center">
+      <div>
+        <span class="olho">Autoria</span>
+        <h2>Quem fez a sua peça.</h2>
+        <p>
+          Cada peça da Loja Atinsá é cortada na sede, em Curitiba, e costurada no
+          ateliê de uma costureira com nome. Não é produção em série: é trabalho
+          de gente identificada, com técnica própria.
+        </p>
+        <p>
+          Na página de cada produto, o bloco de autoria diz quem confeccionou e qual
+          projeto cultural a compra ajuda a sustentar.
+        </p>
+      </div>
+      <div>
+        <div class="garantias" style="grid-template-columns:1fr 1fr">
+          <div class="garantia">
+            <div class="garantia__titulo">Teia de medida real</div>
+            <div class="garantia__texto">Toda peça tem guia de medidas corporais antes da compra.</div>
+          </div>
+          <div class="garantia">
+            <div class="garantia__titulo">Composição e lavagem</div>
+            <div class="garantia__texto">Tecido e instruções de cuidado informados.</div>
+          </div>
+          <div class="garantia">
+            <div class="garantia__titulo">Frete por CEP</div>
+            <div class="garantia__texto">Valor e prazo calculados na hora.</div>
+          </div>
+          <div class="garantia">
+            <div class="garantia__titulo">Atendimento humano</div>
+            <div class="garantia__texto">Dúvida de tamanho? Fale no WhatsApp.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA ===================== -->
+<section class="faixa">
+  <div class="wrap">
+    <div class="grade grade--2" style="align-items:center">
+      <div>
+        <span class="olho olho--ocre" style="color:#fff;opacity:.85">Dúvida de tamanho ou estampa</span>
+        <h2>Fale com a gente antes de comprar.</h2>
+        <p>Confirmamos a estampa disponível, tiramos dúvida de tamanho e combinamos pagamento e envio.</p>
+      </div>
+      <div class="acoes" style="justify-content:flex-end;margin-top:0">
+        <a class="btn btn--claro" href="https://wa.me/5541999530292?text=Olá!%20Tenho%20uma%20dúvida%20sobre%20uma%20peça%20da%20Loja%20Atinsá">
+          Falar no WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div class="rodape__grade">
+      <div>
+        <div class="rodape__marca">
+          <span class="marca__ponto" aria-hidden="true" style="width:9px;height:9px;background:var(--terracota);border-radius:50%;display:inline-block"></span>
+          Atinsá<span class="r">®</span>
+        </div>
+        <p style="color:#C5C5C5;font-size:.88rem;line-height:1.6;max-width:34ch">
+          Produtora cultural de Curitiba. Produzimos, levamos e guardamos a cultura
+          afro-brasileira desde 2015.
+        </p>
+        <div class="redes">
+          <a class="rede" href="https://instagram.com/grupoatinsa" target="_blank" rel="noopener" aria-label="Instagram do Grupo Atinsá">IG</a>
+          <a class="rede" href="https://instagram.com/loja.atinsa" target="_blank" rel="noopener" aria-label="Instagram da Loja Atinsá">LO</a>
+          <a class="rede" href="https://youtube.com/@grupoatinsa" target="_blank" rel="noopener" aria-label="YouTube do Grupo Atinsá">YT</a>
+        </div>
+      </div>
+      <div>
+        <div class="rodape__titulo">Navegação</div>
+        <ul class="rodape__lista">
+          <li><a href="index.html">Institucional</a></li>
+          <li><a href="projetos.html">Projetos e eventos</a></li>
+          <li><a href="loja.html">Loja Atinsá</a></li>
+          <li><a href="entretenimento.html">Bandas</a></li>
+          <li><a href="index.html#contato">Contato</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="rodape__titulo">Atendimento</div>
+        <ul class="rodape__lista">
+          <li><a href="politicas.html">Políticas da loja</a></li>
+          <li><a href="politicas.html#privacidade">Privacidade</a></li>
+          <li><a href="politicas.html#trocas">Trocas e devoluções</a></li>
+          <li><a href="politicas.html#entrega">Prazos de entrega</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="rodape__titulo">Contato</div>
+        <ul class="rodape__lista">
+          <li><a href="mailto:grupoatinsa@gmail.com">grupoatinsa@gmail.com</a></li>
+          <li><a href="https://wa.me/5541999530292">(41) 99953-0292</a></li>
+          <li>Curitiba · Paraná</li>
+          <li class="legenda" style="color:#8A8A8A">Atinsá Ltda · CNPJ 22.532.387/0001-60</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rodape__base">
+      <span>© <span data-ano>2026</span> Atinsá · Todos os direitos reservados.</span>
+      <span><a href="politicas.html">Políticas</a> · <a href="politicas.html#privacidade">Privacidade</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="gaveta" data-gaveta data-aberto="0">
+  <div class="gaveta__veu" data-fechar-menu></div>
+  <aside class="gaveta__painel" role="dialog" aria-label="Menu" aria-modal="true">
+    <div class="gaveta__topo">
+      <span style="font-weight:700;font-size:1.1rem">Menu</span>
+      <button class="gaveta__fechar" data-fechar-menu aria-label="Fechar menu">×</button>
+    </div>
+    <nav class="gaveta__nav" data-menu>
+      <a href="index.html">Institucional</a>
+      <a href="projetos.html">Projetos e eventos</a>
+      <a href="loja.html">Loja Atinsá</a>
+      <a href="entretenimento.html">Bandas</a>
+      <a href="index.html#contato">Fale conosco</a>
+    </nav>
+    <div class="gaveta__contato">
+      <div style="font-weight:700;color:var(--preto);margin-bottom:.4rem">Contato</div>
+      <a href="mailto:grupoatinsa@gmail.com">grupoatinsa@gmail.com</a><br>
+      <a href="https://wa.me/5541999530292">(41) 99953-0292</a>
+    </div>
+  </aside>
+</div>
+
+<div class="cookies" data-cookies data-aberto="0" role="region" aria-label="Aviso de cookies">
+  <div class="cookies__interno">
+    <p>
+      Usamos cookies para melhorar sua experiência e entender como o site é usado.
+      Você pode aceitar ou recusar cookies não essenciais.
+      <a href="politicas.html#privacidade">Saiba mais</a>.
+    </p>
+    <div class="cookies__acoes">
+      <button class="btn btn--pequeno btn--vazio" style="color:#fff;border-color:rgba(255,255,255,.35)" data-cookie-acao="recusar">Recusar</button>
+      <button class="btn btn--pequeno btn--primario" data-cookie-acao="aceitar">Aceitar</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/site.js"></script>
+</body>
+</html>
