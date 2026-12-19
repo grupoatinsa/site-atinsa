@@ -172,6 +172,85 @@
     });
   }
 
+  /* ---------- 7. BANNER RANDÔMICO ---------- */
+  function iniciarHero() {
+    var hero = document.querySelector('[data-hero]');
+    if (!hero) return;
+
+    var slides = Array.prototype.slice.call(hero.querySelectorAll('.hero__slide'));
+    if (slides.length < 2) return;
+
+    var caixaPontos = hero.querySelector('[data-hero-pontos]');
+    var atual = 0;
+    var timer = null;
+    var INTERVALO = 7000;
+
+    // monta os indicadores a partir dos slides
+    slides.forEach(function (slide, i) {
+      var rotulo = slide.getAttribute('data-slide') || ('destaque ' + (i + 1));
+      var b = document.createElement('button');
+      b.className = 'hero__ponto';
+      b.type = 'button';
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Ver ' + rotulo);
+      if (i === 0) b.setAttribute('aria-current', 'true');
+      b.addEventListener('click', function () {
+        mostrar(i);
+        reiniciar();
+      });
+      if (caixaPontos) caixaPontos.appendChild(b);
+    });
+
+    var pontos = caixaPontos ? caixaPontos.querySelectorAll('.hero__ponto') : [];
+
+    function mostrar(i) {
+      slides.forEach(function (s, n) {
+        s.classList.toggle('is-ativo', n === i);
+      });
+      Array.prototype.forEach.call(pontos, function (p, n) {
+        p.setAttribute('aria-selected', n === i ? 'true' : 'false');
+        if (n === i) { p.setAttribute('aria-current', 'true'); }
+        else { p.removeAttribute('aria-current'); }
+      });
+      atual = i;
+    }
+
+    function proximo() {
+      mostrar((atual + 1) % slides.length);
+    }
+
+    function reiniciar() {
+      if (timer) clearInterval(timer);
+      timer = setInterval(proximo, INTERVALO);
+    }
+
+    // pausa quando a aba não está visível, para não "pular" slides à toa
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) {
+        if (timer) clearInterval(timer);
+      } else {
+        reiniciar();
+      }
+    });
+
+    // pausa com o mouse sobre o banner
+    hero.addEventListener('mouseenter', function () {
+      if (timer) clearInterval(timer);
+    });
+    hero.addEventListener('mouseleave', reiniciar);
+
+    // respeita quem pediu menos movimento: não troca sozinho
+    var semMovimento = window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // sorteia o primeiro slide, para cada visita começar num destaque diferente
+    var inicial = Math.floor(Math.random() * slides.length);
+    mostrar(inicial);
+
+    if (!semMovimento) reiniciar();
+  }
+
   /* ---------- início ---------- */
   function iniciar() {
     iniciarGaveta();
@@ -180,6 +259,7 @@
     iniciarAno();
     iniciarFormularios();
     iniciarMenuAtual();
+    iniciarHero();
   }
 
   if (document.readyState === 'loading') {

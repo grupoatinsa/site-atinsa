@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilo.css">
+<link rel="stylesheet" href="css/estilo.css?v=20261219a">
 </head>
 <body>
 
@@ -33,8 +33,8 @@
     <nav class="nav" data-menu aria-label="Navegação principal">
       <a href="index.html">Institucional</a>
       <a href="projetos.html">Projetos</a>
+      <a href="entretenimento.html">Entretenimento</a>
       <a href="loja.html">Loja</a>
-      <a href="entretenimento.html">Bandas</a>
       <a href="index.html#contato">Fale conosco</a>
     </nav>
 
@@ -47,19 +47,77 @@
 <!-- ===================== HERO (§06 aba 1) ===================== -->
 <main id="principal">
 
-<section class="hero">
+<section class="hero" data-hero>
   <div class="hero__marca" aria-hidden="true">atinsá</div>
   <div class="hero__interno">
-    <span class="hero__carimbo">Desde 2015 · Curitiba, Paraná</span>
-    <h1>Arte afro-brasileira<br>em <em>todos</em> os territórios.</h1>
-    <p class="hero__linha">
-      Produzimos, levamos e guardamos. Bandas de samba e pagode, projetos culturais
-      e a grife Atinsá — do palco ao território, e do território para a memória.
-    </p>
-    <div class="acoes">
-      <a class="btn btn--primario" href="entretenimento.html">Contratar uma banda</a>
-      <a class="btn btn--vazio" href="loja.html">Ver a coleção</a>
+
+    <!-- slide 1 · institucional -->
+    <div class="hero__slide is-ativo" data-slide="institucional">
+      <span class="hero__carimbo">Desde 2015 · Curitiba, Paraná</span>
+      <h1>Cultura brasileira<br>em <em>todos</em> os territórios.</h1>
+      <p class="hero__linha">
+        Produzimos e impulsionamos. Artista, festivais de cultura, projetos
+        culturais e moda. Do palco ao território, e do território para a memória.
+      </p>
+      <div class="acoes">
+        <a class="btn btn--primario" href="index.html#sobre">Conhecer a Atinsá</a>
+        <a class="btn btn--vazio" href="projetos.html">Ver os projetos</a>
+      </div>
     </div>
+
+    <!-- slide 2 · projetos -->
+    <div class="hero__slide" data-slide="projetos">
+      <span class="hero__carimbo">Projetos e eventos</span>
+      <h1>Dez anos de projetos<br>que <em>ficam</em>.</h1>
+      <p class="hero__linha">
+        Festivais, formação, audiovisual e economia criativa. Cada projeto
+        executado vira registro, e cada registro vira memória.
+      </p>
+      <div class="acoes">
+        <a class="btn btn--primario" href="projetos.html">Ver projetos e eventos</a>
+      </div>
+    </div>
+
+    <!-- slide 3 · entretenimento -->
+    <div class="hero__slide" data-slide="entretenimento">
+      <span class="hero__carimbo">Entretenimento</span>
+      <h1>A música do<br>seu <em>evento</em>.</h1>
+      <p class="hero__linha">
+        Quatro formações, do samba de raiz ao pagode atual — com curadoria,
+        contrato, logística e palco.
+      </p>
+      <div class="acoes">
+        <a class="btn btn--primario" href="entretenimento.html">Contratar uma banda</a>
+      </div>
+    </div>
+
+    <!-- slide 4 · loja -->
+    <div class="hero__slide" data-slide="loja">
+      <span class="hero__carimbo">Loja Atinsá</span>
+      <h1>Feito à mão,<br>feito para <em>durar</em>.</h1>
+      <p class="hero__linha">
+        Coleção autoral em tecido ankara, cortada na sede em Curitiba e costurada
+        no ateliê de uma costureira com nome.
+      </p>
+      <div class="acoes">
+        <a class="btn btn--primario" href="loja.html">Ver a coleção</a>
+      </div>
+    </div>
+
+    <!-- slide 5 · contato -->
+    <div class="hero__slide" data-slide="contato">
+      <span class="hero__carimbo">Fale com a gente</span>
+      <h1>Vamos <em>conversar</em>?</h1>
+      <p class="hero__linha">
+        Para contratar uma banda, propor uma parceria, levar um projeto para a sua
+        instituição ou falar sobre a grife.
+      </p>
+      <div class="acoes">
+        <a class="btn btn--primario" href="index.html#contato">Falar com a gente</a>
+      </div>
+    </div>
+
+    <div class="hero__pontos" data-hero-pontos role="tablist" aria-label="Destaques"></div>
   </div>
 </section>
 
@@ -80,7 +138,7 @@
     </a>
     <a class="story" href="entretenimento.html">
       <span class="story__anel"><span class="story__miolo" aria-hidden="true">B</span></span>
-      <span class="story__nome">Bandas</span>
+      <span class="story__nome">Entretenimento</span>
     </a>
     <a class="story" href="index.html#contato">
       <span class="story__anel"><span class="story__miolo" aria-hidden="true">@</span></span>
@@ -99,14 +157,15 @@
       </div>
       <div>
         <p>
-          A Atinsá começou em 2015 prestando serviço em eventos. O coletivo veio
-          em 2016. Os setores vieram depois, um por um, conforme a demanda pedia —
-          e foi essa estrutura, montada por dentro, que permitiu chegar à produtora.
+          A Atinsá começou em 2015 prestando serviço em eventos. O coletivo cultural
+          veio em 2016. Os setores vieram depois, um por um, conforme a demanda
+          pedia, e foi essa estrutura, montada por dentro, que permitiu chegar à
+          produtora.
         </p>
         <p>
           Hoje somos três frentes que se completam: <strong>produzimos</strong> cultura
-          afro-brasileira com excelência, <strong>levamos</strong> arte a mais gente e
-          <strong>transformamos</strong> essa cultura em memória viva e afetiva.
+          popular e tradicional com excelência, <strong>levamos</strong> arte a mais
+          pessoas e <strong>transformamos</strong> essa cultura em memória viva e afetiva.
         </p>
         <a class="link-seta mt-2" href="projetos.html" style="display:inline-flex">Conhecer os projetos</a>
       </div>
@@ -128,12 +187,12 @@
 
     <div class="numeros">
       <div class="numero">
-        <div class="numero__valor">2015</div>
-        <div class="numero__rotulo">Ano de abertura da empresa. O coletivo cultural veio em 2016.</div>
+        <div class="numero__valor">2016</div>
+        <div class="numero__rotulo">Dez anos de trajetória cultural que reverberam no cenário nacional.</div>
       </div>
       <div class="numero">
         <div class="numero__valor">4</div>
-        <div class="numero__rotulo">Bandas no portfólio: samba de raiz, pagode e samba trio.</div>
+        <div class="numero__rotulo">Quatro festivais de cultura tradicional com samba, capoeira, samba reggae, maracatu e samba de roda.</div>
       </div>
       <div class="numero">
         <div class="numero__valor">3</div>
@@ -155,7 +214,7 @@
     <div class="cabeca-secao">
       <span class="olho">Projetos e eventos</span>
       <h2>Cada projeto é um registro que fica.</h2>
-      <p>Festivais, formação, audiovisual e economia criativa — documentados por ano de execução.</p>
+      <p>Festivais, formação, audiovisual e economia criativa.</p>
     </div>
 
     <div class="grade grade--3">
@@ -173,7 +232,7 @@
         <div class="card__corpo">
           <span class="tag">Formação</span>
           <h3>Samba Ubuntu</h3>
-          <p>Formação e difusão do samba como patrimônio cultural, com oficinas e apresentações.</p>
+          <p>Festival de música com feira afro, fomentando a economia criativa.</p>
         </div>
       </article>
 
@@ -407,8 +466,8 @@
         <ul class="rodape__lista">
           <li><a href="index.html">Institucional</a></li>
           <li><a href="projetos.html">Projetos e eventos</a></li>
+          <li><a href="entretenimento.html">Entretenimento</a></li>
           <li><a href="loja.html">Loja Atinsá</a></li>
-          <li><a href="entretenimento.html">Bandas</a></li>
           <li><a href="index.html#contato">Contato</a></li>
         </ul>
       </div>
@@ -452,11 +511,11 @@
       <span style="font-weight:700;font-size:1.1rem">Menu</span>
       <button class="gaveta__fechar" data-fechar-menu aria-label="Fechar menu">×</button>
     </div>
-    <nav class="gaveta__nav" data-menu>
+        <nav class="gaveta__nav" data-menu>
       <a href="index.html">Institucional</a>
       <a href="projetos.html">Projetos e eventos</a>
+      <a href="entretenimento.html">Entretenimento</a>
       <a href="loja.html">Loja Atinsá</a>
-      <a href="entretenimento.html">Bandas</a>
       <a href="index.html#contato">Fale conosco</a>
     </nav>
     <div class="gaveta__contato">
@@ -482,6 +541,6 @@
   </div>
 </div>
 
-<script src="js/site.js"></script>
+<script src="js/site.js?v=20261219a"></script>
 </body>
 </html>

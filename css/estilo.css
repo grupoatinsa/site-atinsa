@@ -195,6 +195,41 @@ strong,b{font-weight:700}
   padding:clamp(3.5rem,9vw,7rem) 0;overflow:hidden;
 }
 .hero__interno{max-width:var(--largura);margin:0 auto;padding:0 var(--respiro);position:relative;z-index:2}
+
+/* ---------- banner randômico (slides) ---------- */
+.hero{min-height:clamp(420px,52vh,560px);display:flex;align-items:center}
+.hero__interno{width:100%}
+
+.hero__slide{
+  display:none;
+  animation:heroEntra .5s cubic-bezier(.22,.68,.36,1) both;
+}
+.hero__slide.is-ativo{display:block}
+
+@keyframes heroEntra{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* a troca de slides não deve usar animação para quem pediu menos movimento */
+@media (prefers-reduced-motion:reduce){
+  .hero__slide{animation:none}
+}
+
+/* indicadores do banner */
+.hero__pontos{
+  display:flex;gap:.5rem;margin-top:clamp(1.5rem,3vw,2.2rem);
+  position:relative;z-index:3;
+}
+.hero__ponto{
+  width:26px;height:3px;border:0;padding:0;border-radius:99px;
+  background:rgba(255,255,255,.22);cursor:pointer;
+  transition:background .25s, width .25s;
+}
+.hero__ponto:hover{background:rgba(255,255,255,.45)}
+.hero__ponto[aria-selected="true"]{background:var(--ocre);width:38px}
+.hero__ponto:focus-visible{outline:2px solid var(--ocre);outline-offset:3px}
+
 .hero h1{max-width:22ch;margin-bottom:1.15rem}
 .hero h1 em{font-style:normal;color:var(--ocre)}
 .hero__linha{
