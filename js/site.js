@@ -204,6 +204,34 @@
 
     var pontos = caixaPontos ? caixaPontos.querySelectorAll('.hero__ponto') : [];
 
+    // setas laterais
+    var setaAnterior = hero.querySelector('[data-hero-anterior]');
+    var setaProxima = hero.querySelector('[data-hero-proxima]');
+    if (setaAnterior) {
+      setaAnterior.addEventListener('click', function () {
+        mostrar((atual - 1 + slides.length) % slides.length);
+        reiniciar();
+      });
+    }
+    if (setaProxima) {
+      setaProxima.addEventListener('click', function () {
+        mostrar((atual + 1) % slides.length);
+        reiniciar();
+      });
+    }
+
+    // setas do teclado, apenas quando o foco está dentro do banner
+    hero.addEventListener('keydown', function (e) {
+      if (!hero.contains(document.activeElement)) return;
+      if (e.key === 'ArrowLeft') {
+        mostrar((atual - 1 + slides.length) % slides.length);
+        reiniciar();
+      } else if (e.key === 'ArrowRight') {
+        mostrar((atual + 1) % slides.length);
+        reiniciar();
+      }
+    });
+
     function mostrar(i) {
       slides.forEach(function (s, n) {
         s.classList.toggle('is-ativo', n === i);
