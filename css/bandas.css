@@ -100,3 +100,46 @@
 @media (max-width:560px){
   .pilar__icone{width:64px;height:64px}
 }
+
+
+/* ---- faixa de impacto (logo abaixo dos icones) ---- */
+.faixa-impacto{
+  background:#141414;
+  color:#fff;
+  padding:clamp(1.6rem,3vw,2.4rem) 0;
+  border-top:1px solid rgba(255,255,255,.08);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.faixa-impacto__grade{
+  display:grid;
+  grid-template-columns:1.25fr .85fr .85fr;
+  gap:clamp(1.2rem,3vw,2.5rem);
+  align-items:center;
+}
+.faixa-impacto__olho{
+  display:block;
+  font-size:.72rem;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ocre);margin-bottom:.4rem;
+}
+.faixa-impacto__frase{
+  font-size:clamp(.95rem,1.6vw,1.08rem);
+  line-height:1.45;color:#E4E4E4;margin:0;max-width:34ch;
+}
+.faixa-impacto__item{
+  border-left:1px solid rgba(255,255,255,.14);
+  padding-left:clamp(1rem,2.5vw,2rem);
+}
+.faixa-impacto__valor{
+  font-size:clamp(1.9rem,3.6vw,2.7rem);
+  font-weight:700;line-height:1;color:var(--ocre);
+  letter-spacing:-.02em;
+}
+.faixa-impacto__desc{
+  font-size:.82rem;line-height:1.5;color:#BFBFBF;
+  margin:.45rem 0 0;max-width:26ch;
+}
+@media (max-width:820px){
+  .faixa-impacto__grade{grid-template-columns:1fr 1fr;gap:1.2rem 1.5rem}
+  .faixa-impacto__intro{grid-column:1/-1}
+  .faixa-impacto__item{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.14);padding-top:.9rem}
+}
