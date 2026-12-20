@@ -216,46 +216,57 @@ strong,b{font-weight:700}
   .hero__slide{animation:none}
 }
 
-/* setas laterais do banner */
+/* setas do banner ------------------------------------------- */
+/* linha unica: seta anterior · pontinhos · seta proxima.
+   As setas ficam NESTA linha; so sobem para as bordas quando ha
+   folga lateral suficiente para nao encostar no texto. */
+.hero__navegacao{
+  display:flex;align-items:center;gap:.55rem;
+  margin-top:clamp(1.5rem,3vw,2.2rem);
+  position:relative;z-index:3;
+}
 .hero__seta{
-  position:absolute;top:50%;transform:translateY(-50%);
-  z-index:4;
-  width:46px;height:46px;
+  width:40px;height:40px;
   display:flex;align-items:center;justify-content:center;
   border-radius:50%;
-  border:1px solid rgba(255,255,255,.28);
-  background:rgba(15,15,15,.35);
+  border:1px solid rgba(255,255,255,.26);
+  background:rgba(255,255,255,.06);
   color:#fff;
-  font-size:1.5rem;line-height:1;
+  font-size:1.3rem;line-height:1;
   cursor:pointer;
-  padding:0 0 .2rem;
-  backdrop-filter:blur(6px);
-  transition:background .22s, border-color .22s, transform .22s;
+  padding:0 0 .15rem;
+  transition:background .22s, border-color .22s, color .22s;
 }
 .hero__seta:hover{
-  background:rgba(15,15,15,.62);
+  background:rgba(255,255,255,.16);
   border-color:var(--ocre);
   color:var(--ocre);
 }
 .hero__seta:focus-visible{outline:2px solid var(--ocre);outline-offset:3px}
-.hero__seta--anterior{left:max(1rem,calc((100vw - var(--largura))/2 - 68px))}
-.hero__seta--proxima{right:max(1rem,calc((100vw - var(--largura))/2 - 68px))}
 
-/* no celular, encosta nas bordas e fica menor */
-@media (max-width:720px){
-  .hero__seta{width:38px;height:38px;font-size:1.25rem}
-  .hero__seta--anterior{left:.5rem}
-  .hero__seta--proxima{right:.5rem}
-}
-/* quem usa teclado ou leitor de tela continua com os pontos */
-@media (hover:none){
-  .hero__seta{background:rgba(15,15,15,.5)}
+/* Somente em telas largas a seta vai para a borda da TELA.
+   O calculo desconta a margem central da .hero__interno (que e o
+   elemento de referencia do position:absolute) para que os 18px
+   sejam medidos a partir da borda real da tela. */
+@media (min-width:1320px){
+  /* a linha de navegacao NAO pode ser a referencia das setas:
+     sem isto a seta se ancora na propria linha dos pontinhos */
+  .hero__navegacao{position:static}
+  .hero__seta{
+    position:absolute;top:50%;
+    transform:translateY(-50%);
+    width:44px;height:44px;
+    background:rgba(15,15,15,.4);
+    border-color:rgba(255,255,255,.3);
+    backdrop-filter:blur(6px);
+  }
+  .hero__seta--anterior{left:calc(18px - (100vw - var(--largura)) / 2)}
+  .hero__seta--proxima{right:calc(18px - (100vw - var(--largura)) / 2)}
 }
 
 /* indicadores do banner */
 .hero__pontos{
-  display:flex;gap:.5rem;margin-top:clamp(1.5rem,3vw,2.2rem);
-  position:relative;z-index:3;
+  display:flex;align-items:center;gap:.5rem;
 }
 .hero__ponto{
   width:26px;height:3px;border:0;padding:0;border-radius:99px;
