@@ -180,13 +180,17 @@
     var slides = Array.prototype.slice.call(hero.querySelectorAll('.hero__slide'));
     if (slides.length < 2) return;
 
-    var caixaPontos = hero.querySelector('[data-hero-pontos]');
+    // a navegacao vive dentro de cada slide
+    var caixasPontos = hero.querySelectorAll('[data-hero-pontos]');
     var atual = 0;
     var timer = null;
     var INTERVALO = 7000;
 
     // monta os indicadores a partir dos slides
+    var grupos = [];
     slides.forEach(function (slide, i) {
+      var caixa = slide.querySelector('[data-hero-pontos]');
+      if (!caixa) return;
       var rotulo = slide.getAttribute('data-slide') || ('destaque ' + (i + 1));
       var b = document.createElement('button');
       b.className = 'hero__ponto';
@@ -199,26 +203,23 @@
         mostrar(i);
         reiniciar();
       });
-      if (caixaPontos) caixaPontos.appendChild(b);
+      caixa.appendChild(b);
+      grupos.push(caixa);
     });
 
-    var pontos = caixaPontos ? caixaPontos.querySelectorAll('.hero__ponto') : [];
-
     // setas laterais
-    var setaAnterior = hero.querySelector('[data-hero-anterior]');
-    var setaProxima = hero.querySelector('[data-hero-proxima]');
-    if (setaAnterior) {
-      setaAnterior.addEventListener('click', function () {
+    hero.querySelectorAll('[data-hero-anterior]').forEach(function (b) {
+      b.addEventListener('click', function () {
         mostrar((atual - 1 + slides.length) % slides.length);
         reiniciar();
       });
-    }
-    if (setaProxima) {
-      setaProxima.addEventListener('click', function () {
+    });
+    hero.querySelectorAll('[data-hero-proxima]').forEach(function (b) {
+      b.addEventListener('click', function () {
         mostrar((atual + 1) % slides.length);
         reiniciar();
       });
-    }
+    });
 
     // setas do teclado, apenas quando o foco está dentro do banner
     hero.addEventListener('keydown', function (e) {
@@ -236,10 +237,12 @@
       slides.forEach(function (s, n) {
         s.classList.toggle('is-ativo', n === i);
       });
-      Array.prototype.forEach.call(pontos, function (p, n) {
-        p.setAttribute('aria-selected', n === i ? 'true' : 'false');
-        if (n === i) { p.setAttribute('aria-current', 'true'); }
-        else { p.removeAttribute('aria-current'); }
+      grupos.forEach(function (caixa) {
+        Array.prototype.forEach.call(caixa.querySelectorAll('.hero__ponto'), function (p, n) {
+          p.setAttribute('aria-selected', n === i ? 'true' : 'false');
+          if (n === i) { p.setAttribute('aria-current', 'true'); }
+          else { p.removeAttribute('aria-current'); }
+        });
       });
       atual = i;
     }
