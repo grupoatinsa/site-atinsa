@@ -423,7 +423,16 @@ strong,b{font-weight:700}
   margin-bottom:1rem;
   padding-bottom:.7rem;
   border-bottom:1px solid var(--linha);
+  display:flex;align-items:center;justify-content:space-between;gap:.5rem;
 }
+.tl__contagem{
+  font-size:.78rem;font-weight:700;line-height:1;
+  padding:.3rem .55rem;border-radius:99px;
+  background:var(--offwhite);color:var(--cinza);
+  border:1px solid var(--linha);
+}
+.tl__coluna--criacao .tl__contagem{background:#F8EAE4;color:var(--terracota);border-color:#E9D3C9}
+.tl__coluna--memoria .tl__contagem{background:#FBF2E2;color:#9A6714;border-color:#EBDCC0}
 
 .tl__lista{display:flex;flex-direction:column;gap:0}
 
