@@ -189,82 +189,102 @@ strong,b{font-weight:700}
 .link-seta:hover{gap:.8rem}
 .link-seta::after{content:"→";font-size:1.05em}
 
-/* ===================== HERO / BANNER RANDÔMICO ===================== */
-/* A caixa tem altura fixa: nenhum slide pode mudar o tamanho do banner.
-   Dentro dela cada slide empilha o conteudo e assenta a navegacao no rodape. */
+/* ===================== HERO ===================== */
 .hero{
-  position:relative;
-  background:var(--preto);
-  color:var(--branco);
-  overflow:hidden;
-  padding:clamp(1.6rem,3.4vw,2.6rem) 0;
+  position:relative;background:var(--preto);color:var(--branco);
+  padding:clamp(3.5rem,9vw,7rem) 0;overflow:hidden;
 }
+.hero__interno{max-width:var(--largura);margin:0 auto;padding:0 var(--respiro);position:relative;z-index:2}
+
+/* ---------- banner randômico (slides) ---------- */
+/* ---- ALTURA PADRAO (20/12/2026) ----
+   Antes a altura vinha do conteudo, entao o banner pulava a cada giro:
+   377px no institucional contra 277px no contato. Medi as 20 larguras de
+   tela e o maior slide precisa de 377px.
+   Como resolve: .hero__interno e uma grade de 2 linhas — a linha 1 tem
+   ALTURA FIXA (377px) e empilha os 5 slides; a linha 2 recebe a navegacao.
+   Assim o banner nunca muda de tamanho, e a navegacao continua no fluxo,
+   sempre visivel, logo abaixo do texto. */
+.hero{min-height:0;display:block;padding:clamp(2.2rem,4vw,3.2rem) 0}
 .hero__interno{
-  max-width:var(--largura);
-  margin:0 auto;
-  padding:0 var(--respiro);
-  position:relative;
-  z-index:2;
-  height:430px;               /* comporta o maior slide medido (410px) */
-  box-sizing:border-box;
+  width:100%;position:relative;
+  display:grid;
+  grid-template-columns:1fr;
+  grid-template-rows:377px auto;
 }
+.hero__slide{grid-column:1;grid-row:1;align-self:stretch}
+.hero__navegacao{grid-column:1;grid-row:2}
 
 .hero__slide{
-  position:absolute;
-  inset:0 var(--respiro) 0 var(--respiro);
   display:none;
-  flex-direction:column;
-  justify-content:flex-start;
-  box-sizing:border-box;
+  animation:heroEntra .5s cubic-bezier(.22,.68,.36,1) both;
   overflow:hidden;
 }
-.hero__slide.is-ativo{
-  display:flex;
-  animation:heroEntra .5s cubic-bezier(.22,.68,.36,1) both;
-}
-.hero__slide > *{flex:0 0 auto}
-.hero__slide > .hero__navegacao{margin-top:auto}
+.hero__slide.is-ativo{display:block}
+
 
 @keyframes heroEntra{
   from{opacity:0;transform:translateY(10px)}
   to{opacity:1;transform:translateY(0)}
 }
+
+/* a troca de slides não deve usar animação para quem pediu menos movimento */
 @media (prefers-reduced-motion:reduce){
-  .hero__slide.is-ativo{animation:none}
+  .hero__slide{animation:none}
 }
 
-/* --- textos --- */
-.hero h1{max-width:22ch;margin-bottom:1.15rem}
-.hero h1 em{font-style:normal;color:var(--ocre)}
-.hero__linha{
-  font-size:clamp(1rem,1.7vw,1.18rem);
-  max-width:58ch;color:#D5D5D5;
-  margin-bottom:1.6rem;line-height:1.6;
-}
-.hero__carimbo{
-  display:inline-flex;align-items:center;align-self:flex-start;gap:.6rem;
-  font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--ocre);margin-bottom:1.25rem;
-}
-.hero__carimbo::before{content:"";width:26px;height:1px;background:var(--ocre)}
-.hero .btn--vazio{color:var(--branco);border-color:rgba(255,255,255,.4)}
-.hero .btn--vazio:hover{background:var(--branco);color:var(--preto);border-color:var(--branco)}
-.hero .acoes{margin-top:0}
-
-/* --- marca d'agua tipografica --- */
-.hero__marca{
-  position:absolute;right:-2vw;bottom:-3.5rem;z-index:1;
-  font-size:clamp(9rem,26vw,22rem);font-weight:700;line-height:.8;
-  color:rgba(255,255,255,.028);letter-spacing:-.06em;user-select:none;
-  pointer-events:none;white-space:nowrap;
-}
-
-/* --- navegacao: seta · pontos · seta --- */
+/* setas do banner ------------------------------------------- */
+/* linha unica: seta anterior · pontinhos · seta proxima.
+   As setas ficam NESTA linha; so sobem para as bordas quando ha
+   folga lateral suficiente para nao encostar no texto. */
 .hero__navegacao{
-  display:flex;align-items:center;gap:.5rem;
-  padding-top:1rem;
+  display:flex;align-items:center;gap:.55rem;
+  margin-top:clamp(1.2rem,2.4vw,1.8rem);
+  position:relative;z-index:3;
 }
-.hero__pontos{display:flex;align-items:center;gap:.5rem}
+.hero__seta{
+  width:40px;height:40px;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.26);
+  background:rgba(255,255,255,.06);
+  color:#fff;
+  font-size:1.3rem;line-height:1;
+  cursor:pointer;
+  padding:0 0 .15rem;
+  transition:background .22s, border-color .22s, color .22s;
+}
+.hero__seta:hover{
+  background:rgba(255,255,255,.16);
+  border-color:var(--ocre);
+  color:var(--ocre);
+}
+.hero__seta:focus-visible{outline:2px solid var(--ocre);outline-offset:3px}
+
+/* Somente em telas largas a seta vai para a borda da TELA.
+   O calculo desconta a margem central da .hero__interno (que e o
+   elemento de referencia do position:absolute) para que os 18px
+   sejam medidos a partir da borda real da tela. */
+@media (min-width:1320px){
+  /* a linha de navegacao NAO pode ser a referencia das setas:
+     sem isto a seta se ancora na propria linha dos pontinhos */
+  .hero__navegacao{position:static}
+  .hero__seta{
+    position:absolute;top:50%;
+    transform:translateY(-50%);
+    width:44px;height:44px;
+    background:rgba(15,15,15,.4);
+    border-color:rgba(255,255,255,.3);
+    backdrop-filter:blur(6px);
+  }
+  .hero__seta--anterior{left:calc(18px - (100vw - var(--largura)) / 2)}
+  .hero__seta--proxima{right:calc(18px - (100vw - var(--largura)) / 2)}
+}
+
+/* indicadores do banner */
+.hero__pontos{
+  display:flex;align-items:center;gap:.5rem;
+}
 .hero__ponto{
   width:26px;height:3px;border:0;padding:0;border-radius:99px;
   background:rgba(255,255,255,.22);cursor:pointer;
@@ -274,39 +294,27 @@ strong,b{font-weight:700}
 .hero__ponto[aria-selected="true"]{background:var(--ocre);width:38px}
 .hero__ponto:focus-visible{outline:2px solid var(--ocre);outline-offset:3px}
 
-.hero__seta{
-  width:38px;height:38px;
-  display:flex;align-items:center;justify-content:center;
-  border-radius:50%;
-  border:1px solid rgba(255,255,255,.24);
-  background:rgba(255,255,255,.06);
-  color:#fff;font-size:1.25rem;line-height:1;
-  cursor:pointer;padding:0 0 .15rem;
-  transition:background .22s, border-color .22s, color .22s;
+.hero h1{max-width:22ch;margin-bottom:1.15rem}
+.hero h1 em{font-style:normal;color:var(--ocre)}
+.hero__linha{
+  font-size:clamp(1rem,1.7vw,1.18rem);max-width:58ch;color:#D5D5D5;
+  margin-bottom:1.9rem;line-height:1.6;
 }
-.hero__seta:hover{
-  background:rgba(255,255,255,.16);
-  border-color:var(--ocre);color:var(--ocre);
+.hero__carimbo{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--ocre);margin-bottom:1.35rem;
 }
-.hero__seta:focus-visible{outline:2px solid var(--ocre);outline-offset:3px}
+.hero__carimbo::before{content:"";width:26px;height:1px;background:var(--ocre)}
+.hero .btn--vazio{color:var(--branco);border-color:rgba(255,255,255,.4)}
+.hero .btn--vazio:hover{background:var(--branco);color:var(--preto);border-color:var(--branco)}
 
-/* Telas largas: sobra espaco nas laterais, entao a seta vai para a borda
-   da TELA (descontando a margem da caixa). Nas demais ela fica na linha. */
-@media (min-width:1320px){
-  /* Seta para a borda da TELA sem usar position:fixed (que ficaria
-     flutuando sobre o conteudo ao rolar). O calculo desconta a sobra
-     lateral: (100vw - largura do slide) / 2. */
-  .hero__seta{
-    position:absolute;
-    top:50%;
-    transform:translateY(-50%);
-    width:44px;height:44px;
-    z-index:6;
-    background:rgba(15,15,15,.45);
-    backdrop-filter:blur(6px);
-  }
-  .hero__seta--anterior{left:calc(20px - (100vw - 100%) / 2)}
-  .hero__seta--proxima{right:calc(20px - (100vw - 100%) / 2)}
+/* marca d'água tipográfica */
+.hero__marca{
+  position:absolute;right:-2vw;bottom:-3.5rem;z-index:1;
+  font-size:clamp(9rem,26vw,22rem);font-weight:700;line-height:.8;
+  color:rgba(255,255,255,.028);letter-spacing:-.06em;user-select:none;
+  pointer-events:none;white-space:nowrap;
 }
 
 /* ===================== STORIES / HIGHLIGHTS (§06) ===================== */
@@ -737,5 +745,3 @@ strong,b{font-weight:700}
   .hero__marca{display:none}
   a[href]::after{content:" (" attr(href) ")";font-size:8pt;color:#555}
 }
-
-
