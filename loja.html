@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/estilo.css?v=20261219e">
+<link rel="stylesheet" href="css/loja.css?v=20261221a">
 </head>
 <body>
 
@@ -39,20 +40,44 @@
 
 <main id="principal">
 
-<!-- ===================== ABERTURA DA LOJA ===================== -->
-<section class="secao" style="padding-bottom:1.5rem">
-  <div class="wrap">
-    <span class="olho">Loja Atinsá</span>
-    <h1 style="max-width:20ch;margin-bottom:1rem">Feito à mão,<br>feito para durar.</h1>
-    <p style="max-width:62ch;font-size:1.05rem;color:#454545">
-      Coleção autoral em tecido ankara, cortada na sede em Curitiba e costurada no
-      ateliê de uma costureira com nome. Cada peça diz quem a fez — e qual projeto
-      cultural a compra ajuda a sustentar.
-    </p>
-    <div class="acoes">
-      <a class="btn btn--primario" href="#catalogo">Ver a coleção</a>
-      <a class="btn btn--vazio" href="politicas.html#trocas">Trocas e devoluções</a>
+<!-- ===================== ABERTURA DA LOJA (banner rotativo) ===================== -->
+<section class="loja-hero" data-hero aria-label="Destaques da Loja Atinsá">
+  <div class="loja-hero__interno">
+
+    <div class="loja-hero__texto">
+      <span class="hero__carimbo">Loja Atinsá</span>
+      <h1>Feito à mão,<br>feito para <em>durar</em>.</h1>
+      <p>
+        Coleção autoral em tecido ankara, cortada na sede em Curitiba e costurada no
+        ateliê de uma costureira com nome. Cada peça diz quem a fez — e qual projeto
+        cultural a compra ajuda a sustentar.
+      </p>
+      <div class="acoes">
+        <a class="btn btn--primario" href="#catalogo">Ver a coleção</a>
+        <a class="btn btn--vazio" href="politicas.html#trocas">Trocas e devoluções</a>
+      </div>
     </div>
+
+    <div class="loja-hero__painel">
+      <div class="loja-hero__slides">
+        <div class="hero__slide hero__slide--banner-1 is-ativo" data-slide="Aso-Ebi"
+             role="img" aria-label="Grupo vestindo a coleção Aso-Ebi da Loja Atinsá"></div>
+        <div class="hero__slide hero__slide--banner-2" data-slide="Ankara"
+             role="img" aria-label="Saia em ankara da coleção Loja Atinsá"></div>
+      </div>
+      <div class="hero__navegacao">
+        <button class="hero__seta hero__seta--anterior" data-hero-anterior type="button"
+                aria-label="Destaque anterior">
+          <span aria-hidden="true">&#8249;</span>
+        </button>
+        <div class="hero__pontos" data-hero-pontos role="tablist" aria-label="Destaques da Loja"></div>
+        <button class="hero__seta hero__seta--proxima" data-hero-proxima type="button"
+                aria-label="Próximo destaque">
+          <span aria-hidden="true">&#8250;</span>
+        </button>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -148,7 +173,8 @@
       </article>
 
       <article class="produto" data-cat="vestido">
-        <div class="produto__foto produto__foto--vazia"></div>
+        <div class="produto__foto produto__foto--vestido-midi"
+             role="img" aria-label="Vestido midi em ankara da Loja Atinsá"></div>
         <div class="produto__corpo">
           <span class="produto__nome">Vestido midi ankara</span>
           <span class="produto__tam">Tamanho único</span>
