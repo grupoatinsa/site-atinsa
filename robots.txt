@@ -1,0 +1,8 @@
+# Atinsá — produtora cultural
+# https://grupoatinsa.com.br
+
+User-agent: *
+Allow: /
+Disallow: /404.html
+
+Sitemap: https://grupoatinsa.com.br/sitemap.xml
