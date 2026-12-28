@@ -6,3 +6,4 @@ Allow: /
 Disallow: /404.html
 
 Sitemap: https://grupoatinsa.com.br/sitemap.xml
+Sitemap: https://grupoatinsa.com.br/sitemap-imagens.xml

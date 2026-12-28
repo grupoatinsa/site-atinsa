@@ -22,10 +22,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilo.css?v=20261224b">
-<link rel="stylesheet" href="css/loja.css?v=20261221d">
-<link rel="stylesheet" href="css/camisa-estampas.css?v=20261227a">
-<link rel="stylesheet" href="css/loja-fotos.css?v=20261227b">
+<link rel="stylesheet" href="css/estilo.css?v=202612281322">
+<link rel="stylesheet" href="css/loja.css?v=202612281322">
+<link rel="stylesheet" href="css/camisa-estampas.css?v=202612281322">
+<link rel="stylesheet" href="css/loja-fotos.css?v=202612281322">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -37,7 +37,7 @@
       "name": "Atinsá Produtora Cultural",
       "alternateName": "Grupo Atinsá",
       "url": "https://grupoatinsa.com.br/",
-      "logo": "https://grupoatinsa.com.br/img/og-atinsa.jpg",
+      "logo": "https://grupoatinsa.com.br/img/logo-atinsa.png",
       "description": "Produtora cultural de Curitiba dedicada à cultura afro-brasileira: bandas de samba e pagode, projetos culturais e a grife Atinsá.",
       "foundingDate": "2016",
       "address": {
@@ -55,7 +55,8 @@
         "https://instagram.com/grupoatinsa",
         "https://instagram.com/loja.atinsa",
         "https://youtube.com/@grupoatinsa"
-      ]
+      ],
+      "image": "https://grupoatinsa.com.br/img/og-atinsa.jpg"
     },
     {
       "@type": "ItemList",
@@ -69,7 +70,7 @@
             "@type": "Product",
             "name": "Saia envelope",
             "description": "Saia envelope em tecido ankara, tamanho único",
-            "image": "https://grupoatinsa.com.br/img/og-atinsa.jpg",
+            "image": "https://grupoatinsa.com.br/img/loja/saia-envelope.webp",
             "brand": {
               "@type": "Brand",
               "name": "Atinsá"
@@ -90,7 +91,7 @@
             "@type": "Product",
             "name": "Camisa",
             "description": "Camisa em tecido ankara, tamanho G",
-            "image": "https://grupoatinsa.com.br/img/og-atinsa.jpg",
+            "image": "https://grupoatinsa.com.br/img/loja/camisa-1.webp",
             "brand": {
               "@type": "Brand",
               "name": "Atinsá"
@@ -111,7 +112,7 @@
             "@type": "Product",
             "name": "Vestido longo ankara",
             "description": "Vestido longo em tecido ankara, tamanho G",
-            "image": "https://grupoatinsa.com.br/img/og-atinsa.jpg",
+            "image": "https://grupoatinsa.com.br/img/loja/vestido-longo.webp",
             "brand": {
               "@type": "Brand",
               "name": "Atinsá"
@@ -132,7 +133,7 @@
             "@type": "Product",
             "name": "Vestido midi ankara",
             "description": "Vestido midi em tecido ankara, tamanho único",
-            "image": "https://grupoatinsa.com.br/img/og-atinsa.jpg",
+            "image": "https://grupoatinsa.com.br/img/loja/vestido-midi.webp",
             "brand": {
               "@type": "Brand",
               "name": "Atinsá"
@@ -150,7 +151,7 @@
     }
   ]
 }
-</script>
+  </script>
 </head>
 <body>
 
@@ -196,10 +197,8 @@
 
     <div class="loja-hero__painel">
       <div class="loja-hero__slides">
-        <div class="hero__slide hero__slide--banner-1 is-ativo" data-slide="Aso-Ebi"
-             role="img" aria-label="Grupo vestindo a coleção Aso-Ebi da Loja Atinsá"></div>
-        <div class="hero__slide hero__slide--banner-2" data-slide="Ankara"
-             role="img" aria-label="Saia em ankara da coleção Loja Atinsá"></div>
+        <div class="hero__slide hero__slide--banner-1 is-ativo" data-slide="Aso-Ebi"><img src="img/loja/banner-loja-1.webp" fetchpriority="high" width="600" height="750" alt="Grupo vestindo a coleção Aso-Ebi da Loja Atinsá" decoding="async"></div>
+        <div class="hero__slide hero__slide--banner-2" data-slide="Ankara"><img src="img/loja/banner-loja-2.webp" width="600" height="750" alt="Saia em tecido ankara da coleção Loja Atinsá" decoding="async"></div>
       </div>
       <div class="hero__navegacao">
         <button class="hero__seta hero__seta--anterior" data-hero-anterior type="button"
@@ -268,8 +267,7 @@
     <div class="grade grade--4" id="grade-produtos">
 
       <article class="produto" data-cat="saia">
-        <div class="produto__foto produto__foto--saia-envelope"
-             role="img" aria-label="Saia envelope em ankara da Loja Atinsá"></div>
+        <div class="produto__foto produto__foto--saia-envelope"><img src="img/loja/saia-envelope.webp" width="480" height="640" alt="Saia envelope em tecido ankara da Loja Atinsá, peça única" loading="lazy" decoding="async"></div>
         <div class="produto__corpo">
           <span class="produto__nome">Saia envelope</span>
           <span class="produto__tam">Tamanho único</span>
@@ -282,15 +280,13 @@
       </article>
 
       <article class="produto" data-cat="camisa">
-        <div class="produto__foto produto__foto--camisa"
-             role="img" aria-label="Camisa em ankara da Loja Atinsá, em sete estampas">
-          <div class="estampa estampa--1" aria-hidden="true"></div>
-          <div class="estampa estampa--2" aria-hidden="true"></div>
-          <div class="estampa estampa--3" aria-hidden="true"></div>
-          <div class="estampa estampa--4" aria-hidden="true"></div>
-          <div class="estampa estampa--5" aria-hidden="true"></div>
-          <div class="estampa estampa--6" aria-hidden="true"></div>
-          <div class="estampa estampa--7" aria-hidden="true"></div>
+        <div class="produto__foto produto__foto--camisa"><img src="img/loja/camisa-1.webp" width="420" height="560" alt="Camisa em tecido ankara da Loja Atinsá, em sete estampas" loading="lazy" decoding="async">
+          <div class="estampa estampa--2"><img src="img/estampas/camisa-2.webp" width="420" height="560" alt="Camisa em tecido ankara da Loja Atinsá, estampa 2" loading="lazy" decoding="async"></div>
+          <div class="estampa estampa--3"><img src="img/estampas/camisa-3.webp" width="420" height="560" alt="Camisa em tecido ankara da Loja Atinsá, estampa 3" loading="lazy" decoding="async"></div>
+          <div class="estampa estampa--4"><img src="img/estampas/camisa-4.webp" width="420" height="560" alt="Camisa em tecido ankara da Loja Atinsá, estampa 4" loading="lazy" decoding="async"></div>
+          <div class="estampa estampa--5"><img src="img/estampas/camisa-5.webp" width="420" height="560" alt="Camisa em tecido ankara da Loja Atinsá, estampa 5" loading="lazy" decoding="async"></div>
+          <div class="estampa estampa--6"><img src="img/estampas/camisa-6.webp" width="420" height="560" alt="Camisa em tecido ankara da Loja Atinsá, estampa 6" loading="lazy" decoding="async"></div>
+          <div class="estampa estampa--7"><img src="img/estampas/camisa-7.webp" width="420" height="560" alt="Camisa em tecido ankara da Loja Atinsá, estampa 7" loading="lazy" decoding="async"></div>
         </div>
         <div class="produto__corpo">
           <span class="produto__nome">Camisa</span>
@@ -304,8 +300,7 @@
       </article>
 
       <article class="produto" data-cat="vestido">
-        <div class="produto__foto produto__foto--vestido-longo"
-             role="img" aria-label="Vestidos longos em ankara da Loja Atinsá"></div>
+        <div class="produto__foto produto__foto--vestido-longo"><img src="img/loja/vestido-longo.webp" width="480" height="640" alt="Vestido longo ankara da Loja Atinsá, tamanho G" loading="lazy" decoding="async"></div>
         <div class="produto__corpo">
           <span class="produto__nome">Vestido longo ankara</span>
           <span class="produto__tam">Tamanho G</span>
@@ -318,8 +313,7 @@
       </article>
 
       <article class="produto" data-cat="vestido">
-        <div class="produto__foto produto__foto--vestido-midi"
-             role="img" aria-label="Vestido midi em ankara da Loja Atinsá"></div>
+        <div class="produto__foto produto__foto--vestido-midi"><img src="img/loja/vestido-midi.webp" width="480" height="600" alt="Vestido midi ankara da Loja Atinsá, tamanho único" loading="lazy" decoding="async"></div>
         <div class="produto__corpo">
           <span class="produto__nome">Vestido midi ankara</span>
           <span class="produto__tam">Tamanho único</span>
@@ -486,6 +480,6 @@
   </div>
 </div>
 
-<script src="js/site.js?v=20261219e"></script>
+<script src="js/site.js?v=202612281322"></script>
 </body>
 </html>
