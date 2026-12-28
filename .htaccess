@@ -1,0 +1,84 @@
+# =========================================================
+# Atinsá — grupoatinsa.com.br
+# Cache e compressão. Gerado/versionado em 27/12/2026.
+#
+# Medido antes desta configuração:
+#   HTML (index.html, loja.html...) -> nenhum Cache-Control
+#   CSS, JS, imagens                -> max-age=604800 (7 dias, padrão da Hostinger)
+# Ou seja: o navegador revalidava o HTML a cada visita.
+# =========================================================
+
+# ---------- compressão ----------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css
+  AddOutputFilterByType DEFLATE application/javascript application/json
+  AddOutputFilterByType DEFLATE application/xml application/rss+xml
+  AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/css
+  AddOutputFilterByType BROTLI_COMPRESS application/javascript application/json
+</IfModule>
+
+# ---------- cache ----------
+<IfModule mod_expires.c>
+  ExpiresActive On
+
+  # HTML: sempre revalidar. É o arquivo que muda quando publico algo,
+  # e um HTML velho em cache é pior que um download extra.
+  ExpiresByType text/html                 "access plus 0 seconds"
+
+  # Estilo e script: 7 dias, com a versão na URL (?v=) cuidando da troca.
+  ExpiresByType text/css                  "access plus 7 days"
+  ExpiresByType application/javascript    "access plus 7 days"
+
+  # Imagens e fontes: 1 ano. Não mudam sem trocar de nome.
+  ExpiresByType image/webp                "access plus 1 year"
+  ExpiresByType image/jpeg                "access plus 1 year"
+  ExpiresByType image/png                 "access plus 1 year"
+  ExpiresByType image/svg+xml             "access plus 1 year"
+  ExpiresByType image/x-icon              "access plus 1 year"
+  ExpiresByType font/woff2                "access plus 1 year"
+
+  # Sitemap e robots: um dia
+  ExpiresByType text/xml                  "access plus 1 day"
+  ExpiresByType text/plain                "access plus 1 day"
+</IfModule>
+
+<IfModule mod_headers.c>
+  # HTML revalida sempre (redundância proposital: alguns servidores
+  # ignoram mod_expires para text/html)
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+
+  # Arquivos versionados por ?v= podem ficar em cache longo
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+
+  <FilesMatch "\.(webp|jpg|jpeg|png|svg|ico|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # ---- segurança básica ----
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+# ---------- páginas de erro ----------
+ErrorDocument 404 /404.html
+
+# ---------- sem listagem de diretório ----------
+Options -Indexes
+
+# ---------- www -> raiz (canônico) ----------
+# O canonical nas páginas já resolve para o buscador; este redirect
+# evita que o visitante fique em dois endereços diferentes.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\.grupoatinsa\.com\.br$ [NC]
+  RewriteRule ^(.*)$ https://grupoatinsa.com.br/$1 [R=301,L]
+</IfModule>
