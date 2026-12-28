@@ -25,11 +25,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilo.css?v=202612281322">
-<link rel="stylesheet" href="css/logo-atinsa.css?v=202612281322">
-<link rel="stylesheet" href="css/fotos-projetos.css?v=202612281322">
-<link rel="stylesheet" href="css/home-bandas.css?v=202612281322">
-<link rel="stylesheet" href="css/loja-fotos.css?v=202612281322">
+<link rel="stylesheet" href="css/estilo.css?v=202612281440">
+<link rel="stylesheet" href="css/logo-atinsa.css?v=202612281440">
+<link rel="stylesheet" href="css/fotos-projetos.css?v=202612281440">
+<link rel="stylesheet" href="css/home-bandas.css?v=202612281440">
+<link rel="stylesheet" href="css/loja-fotos.css?v=202612281440">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -60,7 +60,55 @@
   "image": "https://grupoatinsa.com.br/img/og-atinsa.jpg"
 }
   </script>
-</head>
+<!-- Meta Pixel · com consentimento (LGPD) — DOFONO -->
+<script>
+/* O Pixel da Meta só carrega DEPOIS do "Aceitar" no aviso de cookies.
+   Sem consentimento, nenhum dado sai para a Meta. Escrito por DOFONO. */
+(function () {
+  var CHAVE = 'atinsa.cookies.v1';
+  var ID = '1487560643475886';
+  var carregado = false;
+
+  function escolha() {
+    try { return localStorage.getItem(CHAVE); } catch (e) { return null; }
+  }
+
+  function carregar() {
+    if (carregado || window.fbq) return;
+    carregado = true;
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', ID);
+    fbq('track', 'PageView');
+    document.dispatchEvent(new Event('atinsa:pixel-pronto'));
+  }
+
+  // visitante que ja aceitou antes
+  if (escolha() === 'aceitar') {
+    carregar();
+  }
+
+  // aceitou agora, com a pagina aberta
+  document.addEventListener('click', function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest('[data-cookie-acao]') : null;
+    if (!b) return;
+    if (b.getAttribute('data-cookie-acao') === 'aceitar') {
+      // espera o site gravar a escolha e carrega
+      setTimeout(carregar, 0);
+    }
+  }, { passive: true });
+
+  // expoe para teste e para o carrinho
+  window.atinsaPixelCarregar = carregar;
+})();
+</script>
+<!-- fim Meta Pixel --></head>
 <body>
 
 <a class="pular" href="#principal">Ir para o conteúdo</a>
@@ -596,6 +644,89 @@
   </div>
 </div>
 
-<script src="js/site.js?v=202612281322"></script>
+<script src="js/site.js?v=202612281440"></script>
+<script>
+/* ============================================================
+   Eventos de negocio da Atinsá — Pixel da Meta
+   Escrito por DOFONO em 2026-12-28.
+
+   Os eventos esperam o Pixel ficar pronto: se a pessoa ainda nao
+   aceitou os cookies, nada e enviado.
+
+   Os eventos de carrinho e compra ficam PRONTOS, para o Checkout Pro
+   chamar quando entrar no ar:
+
+     atinsaTrack('AddToCart',        {content_ids:['ATN-0123'], value:220.00});
+     atinsaTrack('InitiateCheckout', {content_ids:['ATN-0123'], value:220.00, num_items:1});
+     atinsaTrack('Purchase',         {content_ids:['ATN-0123'], value:220.00, num_items:1, order_id:'PED-001'});
+   ============================================================ */
+(function () {
+  var PIXEL = '1487560643475886';
+
+  function track(nome, dados) {
+    if (typeof fbq !== 'function') return false;   // sem consentimento, nao envia
+    dados = dados || {};
+    if (dados.value) dados.currency = dados.currency || 'BRL';
+    fbq('track', nome, dados);
+    return true;
+  }
+  window.atinsaTrack = track;
+
+  /* ---- eventos de pagina: disparam quando o Pixel fica pronto ---- */
+  function eventosDePagina() {
+    var caminho = location.pathname;
+    if (/loja\.html$/.test(caminho) || /\/$/.test(caminho) === false && /loja/i.test(caminho)) {
+      var peca = new URLSearchParams(location.search).get('peca');
+      if (peca) {
+        track('ViewContent', { content_type: 'product', content_ids: [peca], content_name: peca });
+      } else if (/loja\.html$/.test(caminho)) {
+        track('ViewContent', { content_type: 'product_group', content_name: 'Loja Atinsá', content_category: 'loja' });
+      }
+    }
+    if (/entretenimento\.html$/.test(caminho)) {
+      track('ViewContent', { content_type: 'service', content_name: 'Entretenimento — casting de bandas', content_category: 'entretenimento' });
+    }
+  }
+
+  if (typeof fbq === 'function') {
+    eventosDePagina();
+  } else {
+    document.addEventListener('atinsa:pixel-pronto', eventosDePagina);
+  }
+
+  /* ---- Lead: clique que leva a conversa ---- */
+  document.addEventListener('click', function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var texto = (a.textContent || '').trim().slice(0, 60);
+    if (/wa\.me|whatsapp/i.test(href)) {
+      track('Lead', { content_name: 'WhatsApp — ' + texto, content_category: 'whatsapp' });
+    } else if (/mailto:/i.test(href)) {
+      track('Lead', { content_name: 'E-mail — ' + texto, content_category: 'email' });
+    } else if (/#contato$/.test(href)) {
+      track('Lead', { content_name: 'Fale com a gente — ' + texto, content_category: 'formulario' });
+    }
+  }, { passive: true });
+
+  /* ---- intencao de compra enquanto o carrinho nao existe ----
+     Quando o carrinho entrar no ar, ele marca window.atinsaCarrinhoAtivo
+     e passa a enviar o AddToCart com o codigo real da peca. */
+  document.addEventListener('click', function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest('[data-comprar]') : null;
+    if (!b) return;
+    if (window.atinsaCarrinhoAtivo) return;
+    var card = b.closest('.produto');
+    var nome = card && card.querySelector('.produto__nome');
+    var preco = card && card.querySelector('.produto__preco');
+    var valor = preco ? parseFloat(preco.textContent.replace(/[^0-9,]/g, '').replace(',', '.')) : null;
+    track('AddToCart', {
+      content_type: 'product',
+      content_name: nome ? nome.textContent.trim() : '',
+      value: valor || undefined
+    });
+  }, { passive: true });
+})();
+</script>
 </body>
 </html>
