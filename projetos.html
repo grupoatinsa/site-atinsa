@@ -22,8 +22,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilo.css?v=202612281540">
-<link rel="stylesheet" href="css/fotos-projetos.css?v=202612281540">
+<link rel="stylesheet" href="css/estilo.css?v=202612281555">
+<link rel="stylesheet" href="css/fotos-projetos.css?v=202612281555">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -101,70 +101,8 @@
 </script>
 <!-- fim Meta Pixel -->
 <meta name="facebook-domain-verification" content="ytbpku1mscc8n51ons2wapuaizzlie">
-<!-- Google Tag Manager · com consentimento (LGPD) — DOFONO -->
-<script>
-/* Google Tag Manager só carrega DEPOIS do "Aceitar" no aviso de cookies.
-   Mesma chave e mesmo clique que o Pixel usa: uma decisão vale para os dois. */
-(function () {
-  var CHAVE = 'atinsa.cookies.v1';
-  var ID = 'GTM-W39Z764P';
-  var carregado = false;
-
-  /* Consent Mode: tudo negado por padrão. É a primeira coisa que roda. */
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){ window.dataLayer.push(arguments); }
-  window.gtag = window.gtag || gtag;
-  gtag('consent', 'default', {
-    ad_storage: 'denied',
-    ad_user_data: 'denied',
-    ad_personalization: 'denied',
-    analytics_storage: 'denied',
-    wait_for_update: 500
-  });
-
-  function escolha() {
-    try { return localStorage.getItem(CHAVE); } catch (e) { return null; }
-  }
-
-  function carregar() {
-    if (carregado) return;
-    carregado = true;
-
-    /* libera o consentimento e só então carrega o container */
-    gtag('consent', 'update', {
-      ad_storage: 'granted',
-      ad_user_data: 'granted',
-      ad_personalization: 'granted',
-      analytics_storage: 'granted'
-    });
-
-    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-    var s = document.createElement('script');
-    s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtm.js?id=' + ID;
-    document.head.appendChild(s);
-
-    window.__gtmCarregado = true;
-    document.dispatchEvent(new Event('atinsa:gtm-pronto'));
-  }
-
-  if (escolha() === 'aceitar') carregar();
-
-  document.addEventListener('click', function (ev) {
-    var b = ev.target && ev.target.closest ? ev.target.closest('[data-cookie-acao]') : null;
-    if (!b) return;
-    if (b.getAttribute('data-cookie-acao') === 'aceitar') setTimeout(carregar, 0);
-  }, { passive: true });
-
-  window.atinsaGtmCarregar = carregar;
-})();
-</script>
-<!-- fim Google Tag Manager --></head>
+</head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W39Z764P"
-height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 
 <a class="pular" href="#principal">Ir para o conteúdo</a>
 
@@ -579,7 +517,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
   </div>
 </div>
 
-<script src="js/site.js?v=202612281540"></script>
+<script src="js/site.js?v=202612281555"></script>
 <script>
 /* ============================================================
    Eventos de negocio da Atinsá — Pixel da Meta
@@ -659,84 +597,6 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
       content_type: 'product',
       content_name: nome ? nome.textContent.trim() : '',
       value: valor || undefined
-    });
-  }, { passive: true });
-})();
-</script>
-<script>
-/* ============================================================
-   Eventos de negocio da Atinsá — via dataLayer (Google Tag Manager)
-   Escrito por DOFONO em 2026-12-28.
-
-   Empurra no dataLayer. O container tem a medicao aprimorada do GA4
-   ligada, que já captura scroll, clique externo e formulário. Estes são
-   os eventos de negócio, que a medição automática não enxerga:
-
-     generate_lead   — clique em WhatsApp, e-mail ou "fale com a gente"
-     view_item_list  — abriu a Loja ou o Entretenimento
-     add_to_cart     — clique em "Comprar" (enquanto o carrinho não existe)
-
-   Quando o Checkout Pro entrar no ar, ele empurra:
-     window.dataLayer.push({event:'begin_checkout', ecommerce:{...}});
-   ============================================================ */
-(function () {
-  function empurrar(nome, dados) {
-    if (!window.dataLayer) return false;
-    var corpo = { event: nome };
-    for (var k in (dados || {})) { corpo[k] = dados[k]; }
-    window.dataLayer.push(corpo);
-    return true;
-  }
-  window.atinsaEvento = empurrar;
-
-  var caminho = location.pathname;
-
-  function eventosDePagina() {
-    if (/loja\.html$/.test(caminho)) {
-      var peca = new URLSearchParams(location.search).get('peca');
-      empurrar('view_item_list', {
-        item_list_name: peca ? 'Ficha ' + peca : 'Loja Atinsá',
-        item_category: 'loja'
-      });
-    }
-    if (/entretenimento\.html$/.test(caminho)) {
-      empurrar('view_item_list', { item_list_name: 'Casting de bandas', item_category: 'entretenimento' });
-    }
-  }
-  if (window.__gtmCarregado) {
-    eventosDePagina();
-  } else {
-    document.addEventListener('atinsa:gtm-pronto', eventosDePagina);
-  }
-
-  /* contato */
-  document.addEventListener('click', function (ev) {
-    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
-    if (!a) return;
-    var href = a.getAttribute('href') || '';
-    var texto = (a.textContent || '').trim().slice(0, 60);
-    if (/wa\.me|whatsapp/i.test(href)) {
-      empurrar('generate_lead', { method: 'whatsapp', link_text: texto });
-    } else if (/mailto:/i.test(href)) {
-      empurrar('generate_lead', { method: 'email', link_text: texto });
-    } else if (/#contato$/.test(href)) {
-      empurrar('generate_lead', { method: 'formulario', link_text: texto });
-    }
-  }, { passive: true });
-
-  /* intencao de compra */
-  document.addEventListener('click', function (ev) {
-    var b = ev.target && ev.target.closest ? ev.target.closest('[data-comprar]') : null;
-    if (!b) return;
-    if (window.atinsaCarrinhoAtivo) return;
-    var card = b.closest('.produto');
-    var nome = card && card.querySelector('.produto__nome');
-    var preco = card && card.querySelector('.produto__preco');
-    var valor = preco ? parseFloat(preco.textContent.replace(/[^0-9,]/g, '').replace(',', '.')) : 0;
-    empurrar('add_to_cart', {
-      currency: 'BRL',
-      value: valor || 0,
-      item_name: nome ? nome.textContent.trim() : 'peça'
     });
   }, { passive: true });
 })();
