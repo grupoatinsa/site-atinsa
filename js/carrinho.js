@@ -205,7 +205,12 @@
       salvar();
       abrir(true);
     }).catch(function (e) {
-      aviso('Não foi possível reservar esta peça. ' + e.message);
+      /* API fora do ar (ainda não publicada, ou instabilidade):
+         não deixa o cliente sem saída — leva para o WhatsApp com a peça. */
+      var peca = document.querySelector('[data-modelo="' + codigo + '"] .produto__nome');
+      var nome = peca ? peca.textContent : codigo;
+      window.location.href = 'https://wa.me/5541999530292?text=' +
+        encodeURIComponent('Atinsá — quero comprar: ' + nome + ' (' + codigo + ')');
     });
   }
 
@@ -302,6 +307,14 @@
                    b.getAttribute('data-modelo');
       b.addEventListener('click', function (e) {
         e.preventDefault();
+        if (b.getAttribute('data-sem-api') === '1') {
+          var card = b.closest('article');
+          var nome = card && card.querySelector('.produto__nome');
+          window.location.href = 'https://wa.me/5541999530292?text=' +
+            encodeURIComponent('Atinsá — quero comprar: ' +
+              (nome ? nome.textContent : codigo) + ' (' + codigo + ')');
+          return;
+        }
         if (b.getAttribute('data-esgotado') === '1' || !codigo) {
           window.location.href = 'https://wa.me/5541999530292';
           return;
@@ -349,7 +362,12 @@
         }
         if (n > 0 && n <= 2) qtd.classList.add('produto__qtd--poucas');
       });
-    }).catch(function () { /* sem API: mantém o texto do HTML */ });
+    }).catch(function () {
+      /* sem API: mantém o texto do HTML e deixa o botão levar ao WhatsApp */
+      document.querySelectorAll('[data-comprar]').forEach(function (b) {
+        b.setAttribute('data-sem-api', '1');
+      });
+    });
   }
 
   function iniciar() {
