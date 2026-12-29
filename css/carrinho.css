@@ -1,0 +1,165 @@
+/* =====================================================================
+   ATINSÁ · carrinho e checkout — estilos
+   Usa as variáveis de css/estilo.css (:root)
+   ===================================================================== */
+
+/* ---------- botão flutuante ---------- */
+.carrinho-flutuante{
+  position:fixed;
+  right:clamp(.9rem,3vw,1.6rem);
+  bottom:clamp(.9rem,3vw,1.6rem);
+  z-index:70;
+  display:inline-flex;align-items:center;gap:.45rem;
+  font-family:var(--fonte);font-size:.78rem;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;
+  color:#fff;background:var(--preto);
+  border:0;border-radius:100px;
+  padding:.72rem 1.05rem;
+  min-height:44px;
+  box-shadow:0 6px 20px rgba(26,26,26,.25);
+  cursor:pointer;
+  transition:opacity .2s ease, transform .2s ease;
+}
+.carrinho-flutuante:hover{transform:translateY(-2px)}
+.carrinho-flutuante[data-vazio="1"]{
+  opacity:0;pointer-events:none;transform:translateY(8px);
+}
+.carrinho-flutuante__conta{
+  display:inline-grid;place-items:center;
+  min-width:20px;height:20px;padding:0 5px;
+  background:var(--terracota);border-radius:100px;
+  font-size:.72rem;line-height:1;
+}
+
+/* ---------- gaveta ---------- */
+.carrinho{position:fixed;inset:0;z-index:90;pointer-events:none}
+.carrinho[data-aberto="1"]{pointer-events:auto}
+
+.carrinho__veu{
+  position:absolute;inset:0;background:rgba(26,26,26,.45);
+  opacity:0;transition:opacity .25s ease;
+}
+.carrinho[data-aberto="1"] .carrinho__veu{opacity:1}
+
+.carrinho__painel{
+  position:absolute;top:0;right:0;bottom:0;
+  width:min(420px,100%);
+  background:var(--branco);
+  display:flex;flex-direction:column;
+  transform:translateX(102%);
+  transition:transform .28s ease;
+  box-shadow:-10px 0 40px rgba(26,26,26,.18);
+}
+.carrinho[data-aberto="1"] .carrinho__painel{transform:none}
+
+.carrinho__topo{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem 1.2rem;
+  border-bottom:1px solid var(--linha);
+}
+.carrinho__topo h2{
+  font-size:1rem;font-weight:700;letter-spacing:.02em;
+  text-transform:uppercase;margin:0;
+}
+.carrinho__x{
+  background:none;border:0;font-size:1.7rem;line-height:1;
+  color:var(--cinza);cursor:pointer;padding:0 .2rem;
+}
+
+.carrinho__reserva{
+  margin:0;padding:.7rem 1.2rem;
+  font-size:.8rem;font-weight:600;
+  color:var(--ocre);background:#FBF4E8;
+  border-bottom:1px solid var(--linha);
+}
+.carrinho__reserva[data-expirada="1"]{color:var(--terracota);background:#FBEDE8}
+
+.carrinho__itens{flex:1;overflow-y:auto;padding:.4rem 1.2rem}
+
+.carrinho__vazio{
+  color:var(--cinza);font-size:.88rem;line-height:1.6;
+  padding:2.2rem 0;text-align:center;
+}
+
+.carrinho__item{
+  display:grid;grid-template-columns:1fr auto auto;
+  gap:.6rem;align-items:center;
+  padding:1rem 0;border-bottom:1px solid var(--linha);
+}
+.carrinho__item-info{display:flex;flex-direction:column;gap:.15rem;min-width:0}
+.carrinho__item-nome{font-size:.9rem;font-weight:700}
+.carrinho__item-cod{
+  font-size:.72rem;color:var(--cinza);letter-spacing:.04em;
+}
+.carrinho__item-preco{font-size:.9rem;font-weight:700;color:var(--terracota)}
+.carrinho__item-x{
+  background:none;border:0;color:var(--cinza);font-size:1.2rem;
+  cursor:pointer;padding:0 .2rem;line-height:1;
+}
+
+.carrinho__rodape{
+  padding:1rem 1.2rem 1.4rem;border-top:1px solid var(--linha);
+  display:flex;flex-direction:column;gap:.8rem;
+}
+
+.carrinho__linha{
+  display:flex;justify-content:space-between;align-items:baseline;
+  font-size:.88rem;color:var(--cinza);
+}
+.carrinho__linha strong{color:var(--preto);font-size:.95rem}
+.carrinho__linha--total{
+  font-size:.95rem;font-weight:700;color:var(--preto);
+  padding-top:.5rem;border-top:1px solid var(--linha);
+}
+.carrinho__linha--total strong{font-size:1.15rem;color:var(--terracota)}
+
+.carrinho__cep label{
+  display:block;font-size:.72rem;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;
+  color:var(--cinza);margin-bottom:.35rem;
+}
+.carrinho__cep-linha{display:flex;gap:.4rem}
+.carrinho__cep input{
+  flex:1;min-width:0;
+  font-family:var(--fonte);font-size:.9rem;
+  padding:.55rem .7rem;min-height:40px;
+  border:1px solid var(--linha);border-radius:var(--raio);
+  background:var(--offwhite);color:var(--preto);
+}
+.carrinho__cep input:focus{
+  outline:2px solid var(--ocre);outline-offset:1px;
+}
+
+.carrinho__fretes{display:flex;flex-direction:column;gap:.4rem}
+.carrinho__frete{
+  display:grid;grid-template-columns:auto 1fr auto auto;
+  gap:.5rem;align-items:center;
+  padding:.55rem .6rem;
+  border:1px solid var(--linha);border-radius:var(--raio);
+  font-size:.8rem;cursor:pointer;
+}
+.carrinho__frete input{accent-color:var(--terracota)}
+.carrinho__frete-nome{font-weight:600}
+.carrinho__frete-prazo{color:var(--cinza);font-size:.72rem}
+.carrinho__frete strong{font-size:.82rem}
+
+.carrinho__erro{color:var(--terracota);font-size:.78rem;margin:0}
+.carrinho__carregando{color:var(--cinza);font-size:.78rem;margin:0}
+
+.carrinho__finalizar{width:100%;min-height:48px}
+.carrinho__finalizar[disabled]{opacity:.6;cursor:default}
+
+.carrinho__nota{
+  margin:0;font-size:.72rem;color:var(--cinza);text-align:center;
+}
+
+/* ---------- produto: botão e estado ---------- */
+.produto[data-esgotado="1"] .produto__acoes .btn{
+  opacity:.5;pointer-events:none;
+}
+.produto__qtd--poucas{color:var(--terracota)}
+
+@media (max-width:520px){
+  .carrinho__painel{width:100%}
+  .carrinho-flutuante{bottom:.8rem;right:.8rem}
+}

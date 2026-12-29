@@ -22,10 +22,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilo.css?v=202612281618">
-<link rel="stylesheet" href="css/loja.css?v=202612281618">
-<link rel="stylesheet" href="css/camisa-estampas.css?v=202612281618">
-<link rel="stylesheet" href="css/loja-fotos.css?v=202612281618">
+<link rel="stylesheet" href="css/estilo.css?v=202612290010">
+<link rel="stylesheet" href="css/loja.css?v=202612290010">
+<link rel="stylesheet" href="css/camisa-estampas.css?v=202612290010">
+<link rel="stylesheet" href="css/loja-fotos.css?v=202612290010">
+<link rel="stylesheet" href="css/carrinho.css?v=202612290010">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -378,7 +379,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
 
     <div class="grade grade--4" id="grade-produtos">
 
-      <article class="produto" data-cat="saia">
+      <article class="produto" data-modelo="MOD-010" data-cat="saia">
         <div class="produto__foto produto__foto--saia-envelope"><img src="img/loja/saia-envelope.webp" width="480" height="640" alt="Saia envelope em tecido ankara da Loja Atinsá, peça única" loading="lazy" decoding="async"></div>
         <div class="produto__corpo">
           <span class="produto__nome">Saia envelope</span>
@@ -386,12 +387,12 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
           <span class="produto__qtd">22 peças em estoque</span>
           <span class="produto__preco">R$ 120,00</span>
           <div class="produto__acoes">
-            <a class="btn btn--primario btn--pequeno" href="#" data-comprar>Comprar</a>
+            <a class="btn btn--primario btn--pequeno" href="#" data-comprar data-modelo="MOD-010">Comprar</a>
           </div>
         </div>
       </article>
 
-      <article class="produto" data-cat="camisa">
+      <article class="produto" data-modelo="MOD-002" data-cat="camisa">
         <div class="produto__foto produto__foto--camisa"><img src="img/loja/camisa-1.webp" width="420" height="560" alt="Camisa em tecido ankara da Loja Atinsá, em sete estampas" loading="lazy" decoding="async">
           <div class="estampa estampa--2"><img src="img/estampas/camisa-2.webp" width="420" height="560" alt="Camisa em tecido ankara da Loja Atinsá, estampa 2" loading="lazy" decoding="async"></div>
           <div class="estampa estampa--3"><img src="img/estampas/camisa-3.webp" width="420" height="560" alt="Camisa em tecido ankara da Loja Atinsá, estampa 3" loading="lazy" decoding="async"></div>
@@ -406,12 +407,12 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
           <span class="produto__qtd">14 peças em estoque</span>
           <span class="produto__preco">R$ 179,00</span>
           <div class="produto__acoes">
-            <a class="btn btn--primario btn--pequeno" href="#" data-comprar>Comprar</a>
+            <a class="btn btn--primario btn--pequeno" href="#" data-comprar data-modelo="MOD-002">Comprar</a>
           </div>
         </div>
       </article>
 
-      <article class="produto" data-cat="vestido">
+      <article class="produto" data-modelo="MOD-009" data-cat="vestido">
         <div class="produto__foto produto__foto--vestido-longo"><img src="img/loja/vestido-longo.webp" width="480" height="640" alt="Vestido longo ankara da Loja Atinsá, tamanho G" loading="lazy" decoding="async"></div>
         <div class="produto__corpo">
           <span class="produto__nome">Vestido longo ankara</span>
@@ -419,12 +420,12 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
           <span class="produto__qtd">12 peças em estoque</span>
           <span class="produto__preco">R$ 229,00</span>
           <div class="produto__acoes">
-            <a class="btn btn--primario btn--pequeno" href="#" data-comprar>Comprar</a>
+            <a class="btn btn--primario btn--pequeno" href="#" data-comprar data-modelo="MOD-009">Comprar</a>
           </div>
         </div>
       </article>
 
-      <article class="produto" data-cat="vestido">
+      <article class="produto" data-modelo="MOD-001" data-cat="vestido">
         <div class="produto__foto produto__foto--vestido-midi"><img src="img/loja/vestido-midi.webp" width="480" height="600" alt="Vestido midi ankara da Loja Atinsá, tamanho único" loading="lazy" decoding="async"></div>
         <div class="produto__corpo">
           <span class="produto__nome">Vestido midi ankara</span>
@@ -432,7 +433,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
           <span class="produto__qtd">10 peças em estoque</span>
           <span class="produto__preco">R$ 220,00</span>
           <div class="produto__acoes">
-            <a class="btn btn--primario btn--pequeno" href="#" data-comprar>Comprar</a>
+            <a class="btn btn--primario btn--pequeno" href="#" data-comprar data-modelo="MOD-001">Comprar</a>
           </div>
         </div>
       </article>
@@ -593,6 +594,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
 </div>
 
 <script src="js/site.js?v=202612281618"></script>
+<script src="js/carrinho.js?v=202612290010"></script>
 <script>
 /* ============================================================
    Eventos de negocio da Atinsá — Pixel da Meta
