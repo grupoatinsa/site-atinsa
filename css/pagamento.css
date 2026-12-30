@@ -1,0 +1,140 @@
+/* =====================================================================
+   ATINSÁ · Pagamento na própria página
+   ---------------------------------------------------------------------
+   Painel sobreposto ao site, com o visual da marca (terracota, off-white).
+   Nasceu para tirar o cliente da tela de login do Mercado Pago: aqui ele
+   paga com Pix sem conta e sem sair da loja.
+   ===================================================================== */
+
+.pagamento[hidden]{display:none}
+.pagamento{
+  position:fixed;inset:0;z-index:120;
+  background:rgba(26,26,26,.55);
+  display:flex;align-items:flex-start;justify-content:center;
+  overflow-y:auto;padding:clamp(1rem,4vw,3rem) 1rem;
+  -webkit-overflow-scrolling:touch;
+}
+
+.pagamento__caixa{
+  background:var(--branco);width:100%;max-width:520px;
+  border-radius:var(--raio);box-shadow:var(--sombra);
+  padding:clamp(1.25rem,4vw,2rem);
+  position:relative;
+}
+
+.pagamento__fechar{
+  position:absolute;top:.75rem;right:.75rem;
+  background:none;border:0;font-size:1.5rem;line-height:1;
+  color:var(--cinza);cursor:pointer;padding:.35rem .5rem;
+}
+.pagamento__fechar:hover{color:var(--preto)}
+
+.pagamento__titulo{
+  font-size:1.25rem;font-weight:600;margin-bottom:.25rem;
+  letter-spacing:-.01em;
+}
+.pagamento__total{
+  font-size:1.6rem;font-weight:600;color:var(--terracota);
+  margin-bottom:1.25rem;
+}
+.pagamento__sub{
+  font-size:.875rem;color:var(--cinza);margin-bottom:1.25rem;line-height:1.5;
+}
+
+/* campos */
+.pagamento__campo{margin-bottom:.9rem}
+.pagamento__campo label{
+  display:block;font-size:.8rem;font-weight:600;
+  text-transform:uppercase;letter-spacing:.04em;
+  margin-bottom:.35rem;color:var(--preto);
+}
+.pagamento__campo input{
+  width:100%;padding:.7rem .8rem;
+  border:1px solid var(--linha);border-radius:var(--raio);
+  font-size:1rem;font-family:var(--fonte);background:var(--branco);
+  color:var(--preto);
+}
+.pagamento__campo input:focus{
+  outline:none;border-color:var(--terracota);
+  box-shadow:0 0 0 3px rgba(169,74,43,.12);
+}
+.pagamento__linha{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+@media (max-width:460px){.pagamento__linha{grid-template-columns:1fr}}
+
+/* botões */
+.pagamento__botao{
+  display:block;width:100%;padding:.85rem 1rem;
+  background:var(--terracota);color:var(--branco);
+  border:1px solid var(--terracota);border-radius:var(--raio);
+  font-size:1rem;font-weight:600;font-family:var(--fonte);
+  cursor:pointer;margin-top:.5rem;
+}
+.pagamento__botao:hover{background:#8f3d22;border-color:#8f3d22}
+.pagamento__botao:disabled{opacity:.6;cursor:default}
+
+.pagamento__botao--leve{
+  background:transparent;color:var(--preto);
+  border:1px solid var(--linha);margin-top:.75rem;
+}
+.pagamento__botao--leve:hover{background:var(--offwhite);border-color:var(--cinza)}
+
+/* aviso */
+.pagamento__aviso{
+  margin-top:.9rem;padding:.7rem .85rem;font-size:.875rem;
+  border-left:3px solid var(--terracota);background:#FBF1ED;
+  color:#7a3320;line-height:1.45;
+}
+.pagamento__aviso[data-tipo="ok"]{
+  border-left-color:#1f7a4d;background:#EFF7F2;color:#16603a;
+}
+
+/* pix */
+.pagamento__pix{text-align:center}
+.pagamento__pix img{
+  width:min(260px,80%);height:auto;display:block;margin:0 auto 1rem;
+  border:1px solid var(--linha);border-radius:var(--raio);padding:.5rem;
+  background:var(--branco);
+}
+.pagamento__pix-codigo{
+  width:100%;padding:.7rem;font-family:ui-monospace,monospace;
+  font-size:.75rem;border:1px solid var(--linha);border-radius:var(--raio);
+  background:var(--offwhite);color:var(--cinza);
+  resize:none;margin-bottom:.6rem;
+}
+.pagamento__pix-passo{
+  font-size:.875rem;color:var(--cinza);line-height:1.6;
+  text-align:left;margin:0 0 1rem;padding-left:1.1rem;
+}
+.pagamento__pix-passo li{margin-bottom:.3rem}
+
+.pagamento__espera{
+  margin-top:1rem;font-size:.85rem;color:var(--cinza);
+  display:flex;align-items:center;justify-content:center;gap:.5rem;
+}
+.pagamento__espera::before{
+  content:"";width:.7rem;height:.7rem;border-radius:50%;
+  border:2px solid var(--linha);border-top-color:var(--terracota);
+  animation:girar 1s linear infinite;
+}
+@keyframes girar{to{transform:rotate(360deg)}}
+
+/* separador */
+.pagamento__ou{
+  display:flex;align-items:center;gap:.75rem;
+  margin:1.5rem 0 1rem;color:var(--cinza);font-size:.8rem;
+  text-transform:uppercase;letter-spacing:.08em;
+}
+.pagamento__ou::before,.pagamento__ou::after{
+  content:"";flex:1;height:1px;background:var(--linha);
+}
+
+/* pago */
+.pagamento__pago{text-align:center;padding:1rem 0}
+.pagamento__pago-selo{
+  width:3.5rem;height:3.5rem;margin:0 auto 1.25rem;
+  border-radius:50%;background:#1f7a4d;color:var(--branco);
+  display:grid;place-items:center;font-size:1.75rem;
+}
+.pagamento__pago h3{font-size:1.25rem;margin-bottom:.5rem}
+.pagamento__pago p{font-size:.9rem;color:var(--cinza);line-height:1.6}
+.pagamento__pago strong{color:var(--preto)}

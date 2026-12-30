@@ -271,6 +271,25 @@
       if (campo) campo.focus();
       return;
     }
+    /* abre a tela de pagamento DENTRO da loja (js/pagamento.js).
+       Antes daqui a gente mandava direto para o Checkout Pro e o cliente
+       caía na tela "entre na sua conta Mercado Pago" — o que afastava quem
+       só queria pagar com Pix. */
+    if (window.AtinsaPagamento && window.AtinsaPagamento.abrir) {
+      window.AtinsaPagamento.abrir({
+        itens: estado.itens.map(function (i) {
+          return { codigo: i.codigo, preco: i.preco };
+        }),
+        reserva: estado.token,
+        frete: estado.frete,
+        total: (estado.itens.reduce(function (s, i) {
+          return s + Number(i.preco);
+        }, 0) + Number(estado.frete.preco || 0)).toFixed(2)
+      });
+      return;
+    }
+
+    /* reserva: se a tela nova nao carregar, cai no Checkout Pro */
     var b = document.querySelector('[data-carrinho-finalizar]');
     b.disabled = true;
     b.textContent = 'Abrindo o pagamento…';

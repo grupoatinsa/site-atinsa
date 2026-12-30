@@ -22,11 +22,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilo.css?v=202612290040">
-<link rel="stylesheet" href="css/loja.css?v=202612290040">
-<link rel="stylesheet" href="css/camisa-estampas.css?v=202612290040">
-<link rel="stylesheet" href="css/loja-fotos.css?v=202612290040">
-<link rel="stylesheet" href="css/carrinho.css?v=202612290040">
+<link rel="stylesheet" href="css/estilo.css?v=202612290010">
+<link rel="stylesheet" href="css/loja.css?v=202612290010">
+<link rel="stylesheet" href="css/camisa-estampas.css?v=202612290010">
+<link rel="stylesheet" href="css/loja-fotos.css?v=202612290010">
+<link rel="stylesheet" href="css/carrinho.css?v=202612290010">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -261,7 +261,8 @@
   window.atinsaGtmCarregar = carregar;
 })();
 </script>
-<!-- fim Google Tag Manager --></head>
+<!-- fim Google Tag Manager --><link rel="stylesheet" href="css/pagamento.css">
+</head>
 <body>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWJ48F95"
@@ -594,7 +595,8 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
 </div>
 
 <script src="js/site.js?v=202612281618"></script>
-<script src="js/carrinho.js?v=202612290040"></script>
+<script src="js/carrinho.js?v=202612300005"></script>
+<script src="js/pagamento.js?v=202612300005"></script>
 <script>
 /* ============================================================
    Eventos de negocio da Atinsá — Pixel da Meta
@@ -756,5 +758,72 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
   }, { passive: true });
 })();
 </script>
+
+<!-- Pagamento na própria página: Pix sem sair da loja -->
+<div class="pagamento" data-pagamento hidden aria-modal="true" role="dialog" aria-labelledby="pagamento-titulo">
+  <div class="pagamento__caixa">
+    <button class="pagamento__fechar" type="button" data-pagamento-fechar aria-label="Fechar">&times;</button>
+    <h2 class="pagamento__titulo" id="pagamento-titulo">Pagamento</h2>
+    <p class="pagamento__total" data-pagamento-total>—</p>
+
+    <div class="pagamento__aviso" data-pagamento-aviso hidden></div>
+
+    <!-- etapa 1: dados -->
+    <div data-pagamento-dados>
+      <p class="pagamento__sub">Precisamos de poucos dados para emitir a nota e enviar o pedido.</p>
+      <div class="pagamento__campo">
+        <label for="pg-nome">Nome completo</label>
+        <input id="pg-nome" type="text" data-pagamento-nome autocomplete="name" placeholder="Como no documento">
+      </div>
+      <div class="pagamento__campo">
+        <label for="pg-email">E-mail</label>
+        <input id="pg-email" type="email" data-pagamento-email autocomplete="email" placeholder="para enviar o comprovante">
+      </div>
+      <div class="pagamento__linha">
+        <div class="pagamento__campo">
+          <label for="pg-cpf">CPF</label>
+          <input id="pg-cpf" type="text" data-pagamento-cpf inputmode="numeric" placeholder="000.000.000-00">
+        </div>
+        <div class="pagamento__campo">
+          <label for="pg-tel">Celular</label>
+          <input id="pg-tel" type="tel" data-pagamento-tel inputmode="tel" placeholder="(41) 99999-9999">
+        </div>
+      </div>
+      <button class="pagamento__botao" type="button" data-pagamento-continuar>
+        Continuar para o pagamento
+      </button>
+    </div>
+
+    <!-- etapa 2: pix -->
+    <div data-pagamento-pix hidden>
+      <p class="pagamento__sub">Pague com Pix pelo aplicativo do seu banco. Não precisa de conta no Mercado Pago.</p>
+      <div class="pagamento__pix">
+        <img data-pix-qr alt="QR Code Pix do pedido" hidden>
+        <textarea class="pagamento__pix-codigo" data-pix-codigo rows="3" readonly aria-label="Código Pix copia e cola"></textarea>
+        <button class="pagamento__botao" type="button" data-pix-copiar>Copiar código Pix</button>
+        <button class="pagamento__botao" type="button" data-pix-gerar hidden>Gerar o QR Code do Pix</button>
+        <ol class="pagamento__pix-passo" style="margin-top:1.25rem">
+          <li>Abra o aplicativo do seu banco</li>
+          <li>Escolha Pix e depois "Pix Copia e Cola" ou leia o QR Code</li>
+          <li>Confirme o valor e finalize</li>
+        </ol>
+        <p class="pagamento__espera">Aguardando o pagamento…</p>
+      </div>
+      <div class="pagamento__ou">ou</div>
+      <button class="pagamento__botao pagamento__botao--leve" type="button" data-pagamento-cartao>
+        Pagar com cartão ou boleto
+      </button>
+    </div>
+
+    <!-- pago -->
+    <div class="pagamento__pago" data-pagamento-pago hidden>
+      <div class="pagamento__pago-selo">✓</div>
+      <h3>Pagamento confirmado</h3>
+      <p>Pedido <strong data-pagamento-pago-numero>—</strong>.<br>
+      Você vai receber o comprovante por e-mail. A peça já está separada para envio.</p>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>
