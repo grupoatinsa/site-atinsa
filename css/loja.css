@@ -1,14 +1,20 @@
 /* =========================================================
    Loja Atinsá — abertura da página com banner rotativo.
-   Gerado por scripts/site/build_loja_css.py.
-   As imagens viajam embutidas (data URI) para que o site
-   continue sendo um conjunto de arquivos estáticos, porque
-   o conector que publica no GitHub só transporta texto.
+   7 slides (30/12/2026): saíram os dois conjuntos masculinos
+   porque esses produtos não existem mais. As fotos são as
+   do final da pasta do Drive, em 600x750 (4:5).
+   O carrossel de js/site.js monta os pontos sozinho a partir
+   dos slides, então não há nada a declarar além das imagens.
    ========================================================= */
 
 :root{
-  --banner-loja-1: url("../img/loja/banner-loja-1.webp");
-  --banner-loja-2: url("../img/loja/banner-loja-2.webp");
+  --banner-loja-1: url("../img/loja/banner-loja-01.webp");
+  --banner-loja-2: url("../img/loja/banner-loja-02.webp");
+  --banner-loja-3: url("../img/loja/banner-loja-03.webp");
+  --banner-loja-4: url("../img/loja/banner-loja-04.webp");
+  --banner-loja-5: url("../img/loja/banner-loja-05.webp");
+  --banner-loja-6: url("../img/loja/banner-loja-06.webp");
+  --banner-loja-7: url("../img/loja/banner-loja-07.webp");
 }
 
 .loja-hero{
@@ -68,6 +74,11 @@
 
 .loja-hero__slides .hero__slide--banner-1{background-image:var(--banner-loja-1)}
 .loja-hero__slides .hero__slide--banner-2{background-image:var(--banner-loja-2)}
+.loja-hero__slides .hero__slide--banner-3{background-image:var(--banner-loja-3)}
+.loja-hero__slides .hero__slide--banner-4{background-image:var(--banner-loja-4)}
+.loja-hero__slides .hero__slide--banner-5{background-image:var(--banner-loja-5)}
+.loja-hero__slides .hero__slide--banner-6{background-image:var(--banner-loja-6)}
+.loja-hero__slides .hero__slide--banner-7{background-image:var(--banner-loja-7)}
 
 /* navegacao abaixo do painel, alinhada a esquerda */
 .loja-hero .hero__navegacao{
