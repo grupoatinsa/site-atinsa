@@ -17,30 +17,24 @@
   --banner-loja-7: url("../img/loja/banner-loja-07.webp");
 }
 
+/* ===== ORDEM NOVA (30/12/2026) =====
+   Igual a home e ao entretenimento: o banner de fotos vem PRIMEIRO, em
+   faixa cheia na largura da tela, e o quadro de escrita vem DEPOIS.
+   Antes era texto a esquerda e um painel pequeno a direita, o que fazia
+   a Loja parecer uma pagina diferente das outras duas.
+   As fotos da loja sao retrato 4:5; numa faixa cheia isso viraria uma
+   tira minuscula no meio, entao o painel mantem uma altura confortavel
+   e a foto aparece inteira, centralizada, sobre o preto da marca. */
 .loja-hero{
   background:#1A1A1A;
   color:#fff;
-  padding:clamp(2rem,4.5vw,3.6rem) 0;
-}
-.loja-hero__interno{
-  max-width:var(--largura);
-  margin:0 auto;
-  padding:0 var(--respiro);
-  display:grid;
-  grid-template-columns:1fr;
-  gap:clamp(1.6rem,3vw,3rem);
-  align-items:center;
-}
-@media (min-width:860px){
-  .loja-hero__interno{grid-template-columns:minmax(0,1fr) minmax(0,.78fr)}
+  padding-bottom:clamp(1.6rem,3.5vw,2.8rem);
 }
 
 /* painel das imagens: mantem a proporcao original 4:5 do banner */
 .loja-hero__painel{
   position:relative;
   width:100%;
-  max-width:470px;
-  margin:0 auto;
   display:grid;
   grid-template-columns:1fr;
   grid-template-rows:auto auto;
@@ -48,11 +42,15 @@
 .loja-hero__slides{
   grid-column:1;grid-row:1;
   position:relative;
-  aspect-ratio:4/5;
-  border-radius:3px;
+  height:clamp(300px,44vw,560px);
+  border-radius:0;
   overflow:hidden;
   background:#2a2a2a;
 }
+/* A imagem JA vem composta na proporcao da faixa
+   (ver scripts/site/gerar_banner_loja_faixa.py): a foto inteira no
+   centro, as laterais com ela mesma ampliada e desfocada. Por isso aqui
+   e cover mesmo — nao ha mais nada para cortar. */
 .loja-hero__slides .hero__slide{
   display:none;
   position:absolute;
@@ -106,6 +104,12 @@
   }
 }
 
+/* quadro de texto, agora ABAIXO do banner */
+.loja-hero__texto{
+  max-width:var(--largura);
+  margin:0 auto;
+  padding:clamp(1.6rem,3.5vw,2.6rem) var(--respiro) 0;
+}
 /* coluna de texto */
 .loja-hero__texto h1{
   color:#fff;
@@ -124,10 +128,9 @@
 }
 .loja-hero__texto .acoes{margin-top:1.4rem}
 
-/* ordem no celular: texto primeiro, imagem depois */
+/* o banner agora vem sempre primeiro; no celular a foto ganha mais altura */
 @media (max-width:859px){
-  .loja-hero__painel{order:2}
-  .loja-hero__texto{order:1}
+  .loja-hero__slides{height:clamp(300px,78vw,460px)}
 }
 
 /* ---- banners da loja agora sao <img> de verdade (indexaveis) ---- */
