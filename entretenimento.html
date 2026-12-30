@@ -22,8 +22,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilo.css?v=202612281618">
-<link rel="stylesheet" href="css/bandas.css?v=202612281618">
+<link rel="stylesheet" href="css/estilo.css?v=202612301730">
+<link rel="stylesheet" href="css/bandas.css?v=202612301730">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -228,18 +228,60 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
 <main id="principal">
 
 <!-- ===================== ABERTURA ===================== -->
-<section class="hero hero--entretenimento">
+<section class="hero hero--entretenimento" data-hero aria-label="Destaques do Entretenimento">
+  <div class="hero__bg hero__bg--1" data-hero-bg="1" aria-hidden="true"></div>
+  <div class="hero__bg hero__bg--2" data-hero-bg="2" aria-hidden="true"></div>
+  <div class="hero__bg hero__bg--3" data-hero-bg="3" aria-hidden="true"></div>
+
   <div class="hero__interno">
-    <span class="hero__carimbo">Produtora Atinsá · Bandas de Samba &amp; Pagode</span>
-    <h1>A música<br>do seu evento</h1>
-    <p class="hero__linha">
-      O melhor do samba e do pagode em todas as suas vertentes, em um só lugar.
-      Curadoria artística, gestão profissional e uma banda de nível nacional na
-      sua celebração.
-    </p>
-    <div class="acoes">
-      <a class="btn btn--primario" href="#contratacao">Solicitar proposta</a>
-      <a class="btn btn--vazio" href="#bandas">Conhecer as bandas</a>
+    <div class="hero__slide is-ativo" data-slide="palco">
+      <span class="hero__carimbo">Produtora Atinsá · Bandas de Samba &amp; Pagode</span>
+      <h1>A música<br>do seu evento</h1>
+      <p class="hero__linha">
+        O melhor do samba e do pagode em todas as suas vertentes, em um só lugar.
+        Curadoria artística, gestão profissional e uma banda de nível nacional na
+        sua celebração.
+      </p>
+      <div class="acoes">
+        <a class="btn btn--primario" href="#contratacao">Solicitar proposta</a>
+        <a class="btn btn--vazio" href="#bandas">Conhecer as bandas</a>
+      </div>
+    </div>
+
+    <div class="hero__slide" data-slide="roda">
+      <span class="hero__carimbo">Produtora Atinsá · Palco e produção</span>
+      <p class="hero__titulo">A roda, o palco<br>e a <em>estrutura</em>.</p>
+      <p class="hero__linha">
+        Curadoria, contrato, logística, som e palco. A banda certa no palco certo,
+        com a produção resolvida antes do primeiro acorde.
+      </p>
+      <div class="acoes">
+        <a class="btn btn--primario" href="#contratacao">Solicitar proposta</a>
+      </div>
+    </div>
+
+    <div class="hero__slide" data-slide="publico">
+      <span class="hero__carimbo">Produtora Atinsá · Eventos</span>
+      <p class="hero__titulo">Do samba de raiz<br>ao pagode <em>atual</em>.</p>
+      <p class="hero__linha">
+        Eventos sociais, corporativos e celebrações públicas. Um repertório que
+        faz o público cantar junto do começo ao fim.
+      </p>
+      <div class="acoes">
+        <a class="btn btn--primario" href="#bandas">Ver o casting</a>
+      </div>
+    </div>
+
+    <div class="hero__navegacao">
+      <button class="hero__seta hero__seta--anterior" data-hero-anterior type="button"
+              aria-label="Destaque anterior">
+        <span aria-hidden="true">&#8249;</span>
+      </button>
+      <div class="hero__pontos" data-hero-pontos role="tablist" aria-label="Destaques"></div>
+      <button class="hero__seta hero__seta--proxima" data-hero-proxima type="button"
+              aria-label="Próximo destaque">
+        <span aria-hidden="true">&#8250;</span>
+      </button>
     </div>
   </div>
 </section>
@@ -375,6 +417,10 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
           “O pagode que é referência no Sul entrega cadência e energia contagiantes
           para qualquer evento.”
         </blockquote>
+      
+        <div class="banda__ouvir">
+          <button class="btn btn--vazio btn--pequeno banda__ouvir-btn" type="button" data-tocar="tema" data-nome="Tema de Novela"><span class="banda__ouvir-icone" aria-hidden="true"></span>Ouvir a banda</button>
+        </div>
       </div>
     </div>
 
@@ -410,6 +456,10 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
           “De uma roda de amigos para os maiores palcos. O PDA é samba, história e
           personalidade.”
         </blockquote>
+      
+        <div class="banda__ouvir">
+          <button class="btn btn--vazio btn--pequeno banda__ouvir-btn" type="button" data-tocar="pda" data-nome="PDA — Pagode dos Amigos"><span class="banda__ouvir-icone" aria-hidden="true"></span>Ouvir a banda</button>
+        </div>
       </div>
     </div>
 
@@ -444,6 +494,10 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
           “Respeito ao samba, paixão pela batucada e 14 anos fazendo história na noite
           paranaense.”
         </blockquote>
+      
+        <div class="banda__ouvir">
+          <button class="btn btn--vazio btn--pequeno banda__ouvir-btn" type="button" data-tocar="liga" data-nome="Liga Nóis"><span class="banda__ouvir-icone" aria-hidden="true"></span>Ouvir a banda</button>
+        </div>
       </div>
     </div>
 
@@ -478,6 +532,10 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
           “Samba não é só música, é comunidade, é celebração. O Samba Trio leva isso
           para o seu evento.”
         </blockquote>
+      
+        <div class="banda__ouvir">
+          <button class="btn btn--vazio btn--pequeno banda__ouvir-btn" type="button" data-tocar="trio" data-nome="Samba Trio"><span class="banda__ouvir-icone" aria-hidden="true"></span>Ouvir a banda</button>
+        </div>
       </div>
     </div>
   </div>
@@ -793,7 +851,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
   </div>
 </div>
 
-<script src="js/site.js?v=202612281618"></script>
+<script src="js/site.js?v=202612301730"></script>
 <script>
 /* ============================================================
    Eventos de negocio da Atinsá — Pixel da Meta
@@ -953,6 +1011,76 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
       item_name: nome ? nome.textContent.trim() : 'peça'
     });
   }, { passive: true });
+})();
+</script>
+
+<!-- player flutuante: o iframe só nasce no clique -->
+<div class="video-flutuante" data-flutuante data-aberto="0" role="dialog" aria-label="Vídeo da banda">
+  <div class="video-flutuante__caixa">
+    <div class="video-flutuante__topo">
+      <span class="video-flutuante__nome" data-flutuante-nome></span>
+      <button class="video-flutuante__fechar" type="button" data-fechar aria-label="Fechar vídeo">&times;</button>
+    </div>
+    <div class="video-flutuante__video" data-flutuante-video></div>
+  </div>
+</div>
+
+<script>
+/* Video de cada banda. O player so e criado quando a pessoa pede: assim a
+   pagina nao baixa 2,8 MB de video que talvez ninguem assista. */
+(function () {
+  var VIDEOS_BANDA = {
+    tema: 'PR_md2FOzks',
+    pda: 'irQl_n8C6r4',
+    liga: '35uPUApKCh8',
+    trio: 'ie_yA6Txh6Q'
+  };
+  /* o Short do PDA e vertical (9:16); nos outros o quadro e 16:9 */
+  var VERTICAIS = { pda: true };
+
+  var flut = document.querySelector('[data-flutuante]');
+  if (!flut) return;
+  var caixa = flut.querySelector('[data-flutuante-video]');
+  var nome = flut.querySelector('[data-flutuante-nome]');
+  var moldura = caixa;
+
+  function fechar() {
+    caixa.innerHTML = '';          /* destroi o iframe: para o audio */
+    flut.setAttribute('data-aberto', '0');
+    document.body.classList.remove('video-aberto');
+  }
+
+  function tocar(chave, rotulo) {
+    var id = VIDEOS_BANDA[chave];
+    if (!id) return;
+    caixa.innerHTML = '';          /* troca de banda: a anterior para */
+    nome.textContent = rotulo;
+    flut.setAttribute('data-aberto', '1');
+    document.body.classList.add('video-aberto');
+
+    var iframe = document.createElement('iframe');
+    iframe.src = 'https://www.youtube-nocookie.com/embed/' + id +
+                 '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+    iframe.title = 'Vídeo de ' + rotulo;
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture';
+    iframe.allowFullscreen = true;
+    caixa.appendChild(iframe);
+
+    moldura.style.aspectRatio = VERTICAIS[chave] ? '9 / 16' : '16 / 9';
+    moldura.style.maxHeight = VERTICAIS[chave] ? '70vh' : '';
+  }
+
+  document.querySelectorAll('[data-tocar]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      tocar(b.getAttribute('data-tocar'), b.getAttribute('data-nome'));
+    });
+  });
+
+  flut.querySelector('[data-fechar]').addEventListener('click', fechar);
+  flut.addEventListener('click', function (e) { if (e.target === flut) fechar(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && flut.getAttribute('data-aberto') === '1') fechar();
+  });
 })();
 </script>
 </body>

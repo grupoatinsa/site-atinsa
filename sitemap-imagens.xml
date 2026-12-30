@@ -4,6 +4,27 @@
   <url>
     <loc>https://grupoatinsa.com.br/</loc>
     <image:image>
+      <image:loc>https://grupoatinsa.com.br/img/home/hero-atinsa-1-v1.webp</image:loc>
+      <image:title>Artistas e músicos da cultura afro-brasileira reunidos ao pôr do sol</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://grupoatinsa.com.br/img/home/hero-atinsa-2-v1.webp</image:loc>
+      <image:title>Evento cultural noturno ao ar livre</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://grupoatinsa.com.br/img/home/hero-atinsa-3-v1.webp</image:loc>
+      <image:title>Mãos tocando cavaquinho sob luz de palco</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://grupoatinsa.com.br/img/home/hero-atinsa-4-v1.webp</image:loc>
+      <image:title>Tecido ankara da Loja Atinsá</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://grupoatinsa.com.br/img/home/hero-atinsa-5-v1.webp</image:loc>
+      <image:title>Conversa e parceria na Atinsá</image:title>
+    </image:image>
+
+    <image:image>
       <image:loc>https://grupoatinsa.com.br/img/projetos/proj-ocupacao.webp</image:loc>
       <image:title>Ocupação Afauman, projeto cultural da Atinsá em Curitiba</image:title>
     </image:image>
@@ -148,6 +169,19 @@
   </url>
   <url>
     <loc>https://grupoatinsa.com.br/entretenimento.html</loc>
+    <image:image>
+      <image:loc>https://grupoatinsa.com.br/img/bandas/entretenimento-1-v1.webp</image:loc>
+      <image:title>Banda em apresentação no palco da Atinsá</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://grupoatinsa.com.br/img/bandas/entretenimento-2-v1.webp</image:loc>
+      <image:title>Roda de samba e pagode da Atinsá</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://grupoatinsa.com.br/img/bandas/entretenimento-3-v1.webp</image:loc>
+      <image:title>Público em evento de samba da Atinsá</image:title>
+    </image:image>
+
     <image:image>
       <image:loc>https://grupoatinsa.com.br/img/bandas/banda-tema-de-novela.webp</image:loc>
       <image:title>Grupo Tema de Novela, banda de pagode do casting da Atinsá</image:title>

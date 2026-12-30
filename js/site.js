@@ -178,6 +178,10 @@
     if (!hero) return;
 
     var slides = Array.prototype.slice.call(hero.querySelectorAll('.hero__slide'));
+    /* as fotos de fundo ficam fora dos slides (presas ao <section>) para
+       cobrir o banner inteiro; aqui so as coletamos. */
+    var fundos = Array.prototype.slice.call(hero.querySelectorAll('[data-hero-bg]'));
+    if (fundos.length) { fundos[0].classList.add('is-ativa'); }
     if (slides.length < 2) return;
 
     var caixaPontos = hero.querySelector('[data-hero-pontos]');
@@ -241,6 +245,12 @@
         if (n === i) { p.setAttribute('aria-current', 'true'); }
         else { p.removeAttribute('aria-current'); }
       });
+      /* a foto de fundo acompanha o slide; se o numero de fotos nao casar
+         com o de slides, a primeira fica (nunca um banner sem imagem). */
+      if (fundos.length) {
+        var alvo = fundos[i] || fundos[0];
+        fundos.forEach(function (b) { b.classList.toggle('is-ativa', b === alvo); });
+      }
       atual = i;
     }
 

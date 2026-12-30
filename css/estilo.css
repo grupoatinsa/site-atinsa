@@ -222,6 +222,52 @@ strong,b{font-weight:700}
 }
 .hero__slide.is-ativo{display:block}
 
+/* ---- camada de imagem do banner (30/12/2026) ----
+   Cada slide recebe uma foto de atmosfera atras do texto. A foto cobre o
+   banner inteiro, nao apenas o retangulo do texto: por isso ela e presa ao
+   <section class="hero"> (que e o bloco com position:relative), e nao ao
+   slide. Presa ao slide, ela seria recortada pelo overflow:hidden e so
+   apareceria atras das letras.
+
+   O degrade escuro a esquerda nao e enfeite: o texto branco passa por cima
+   da imagem, e sem ele o contraste cai abaixo do legivel. Ele vai de 94%
+   de preto na coluna do texto ate quase transparente na direita, onde a
+   foto aparece de verdade. */
+.hero__bg{
+  position:absolute;inset:0;
+  background-size:cover;background-position:center right;
+  background-repeat:no-repeat;
+  opacity:0;transition:opacity .5s cubic-bezier(.22,.68,.36,1);
+  z-index:0;pointer-events:none;
+}
+.hero__bg.is-ativa{opacity:1}
+@media (prefers-reduced-motion:reduce){
+  .hero__bg{transition:none}
+}
+.hero__bg::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,
+    rgba(26,26,26,.95) 0%,
+    rgba(26,26,26,.88) 34%,
+    rgba(26,26,26,.58) 62%,
+    rgba(26,26,26,.32) 100%);
+}
+.hero__slide{position:relative;z-index:1}
+.hero__marca{z-index:1}
+
+/* O texto do hero herda a cor do body (preto). Sobre a foto isso some.
+   Na loja essa cor e declarada explicitamente; aqui faltava. */
+.hero h1,.hero .hero__titulo,.hero__linha,.hero__carimbo{color:inherit}
+
+/* As cinco fotos da home. O numero no fim do arquivo e a versao:
+   o .htaccess serve imagem com cache de um ano sem revalidar, entao
+   trocar o conteudo mantendo o nome deixaria o visitante na foto velha. */
+.hero__bg--1{background-image:url("../img/home/hero-atinsa-1-v1.webp")}
+.hero__bg--2{background-image:url("../img/home/hero-atinsa-2-v1.webp")}
+.hero__bg--3{background-image:url("../img/home/hero-atinsa-3-v1.webp")}
+.hero__bg--4{background-image:url("../img/home/hero-atinsa-4-v1.webp")}
+.hero__bg--5{background-image:url("../img/home/hero-atinsa-5-v1.webp")}
+
 
 @keyframes heroEntra{
   from{opacity:0;transform:translateY(10px)}
